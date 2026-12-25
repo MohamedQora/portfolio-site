@@ -1,0 +1,187 @@
+{
+  "site": {
+    "brand": "Mohamed Qora",
+    "title": "Mohamed Qora — Data Analyst",
+    "copyright": "© 2026 Mohamed Qora",
+    "builtBy": "Built with semantic HTML & pure vanilla CSS"
+  },
+  "hero": {
+    "headlinePrefix": "Turning messy business data into",
+    "headlineHighlight": "automated systems",
+    "headlineSuffix": "& clear decisions.",
+    "subtitle": "Data Analyst & Analytics Engineer with an Accounting & Business background, building reliable SQL data warehouses, executive Power BI dashboards, and AI-powered workflow automations that eliminate manual reporting.",
+    "profileImage": "/images/prof-image.webp",
+    "profileAlt": "Mohamed Qora Portrait",
+    "initials": "MQ",
+    "primaryCtaLabel": "Explore Projects",
+    "primaryCtaHref": "#projects",
+    "secondaryCtaLabel": "Preview Resume",
+    "ctaButtonLabel": "Work With Me"
+  },
+  "services": {
+    "eyebrow": "What I Deliver",
+    "title": "Services",
+    "subtitle": "Structured data foundations paired with practical automation so your team makes decisions from trusted numbers.",
+    "items": [
+      {
+        "number": "01",
+        "title": "BI & Executive Dashboards",
+        "problem": "Your revenue, marketing, and operations numbers live in disconnected spreadsheets.",
+        "agitation": "Every weekly meeting turns into a debate over whose report is right—costing you days of slow, reactive decisions.",
+        "solution": "Decision-ready Power BI dashboards built on clean star schemas and fast DAX measures with automated refreshes."
+      },
+      {
+        "number": "02",
+        "title": "Data Warehousing & Modeling",
+        "problem": "Raw CRM, ERP, and CSV exports pile up with no consistent structure or history.",
+        "agitation": "Reporting breaks every time a column changes, forcing your team to rebuild fragile queries from scratch.",
+        "solution": "A scalable Medallion-architecture PostgreSQL warehouse with tested, modular SQL models that stay reliable as you grow."
+      },
+      {
+        "number": "03",
+        "title": "AI & Workflow Automation",
+        "problem": "Your team still copies data between tools, updates trackers manually, and digs through PDFs for answers.",
+        "agitation": "Repetitive busywork burns hours every week and slows down follow-ups, insights, and execution.",
+        "solution": "End-to-end n8n automations, API syncs, and AI agents with RAG search that deliver instant answers and automated alerts."
+      },
+      {
+        "number": "04",
+        "title": "Data Cleaning & Preparation",
+        "problem": "Duplicate records, missing fields, and mismatched formats silently corrupt your datasets.",
+        "agitation": "Even the best dashboard fails when it runs on dirty data—leading to wasted ad spend and flawed forecasts.",
+        "solution": "Repeatable Python (Pandas) and Excel/Power Query cleaning pipelines that turn noisy files into audit-ready tables."
+      }
+    ]
+  },
+  "projectsSection": {
+    "eyebrow": "Selected Work",
+    "title": "Featured Projects",
+    "subtitle": "End-to-end analytics engineering and automation systems designed for accuracy, speed, and measurable business ROI.",
+    "ctaLabel": "View Portfolio"
+  },
+  "projects": [
+    {
+      "id": "novacart",
+      "title": "NovaCart: Marketing Analytics",
+      "cardImage": "/images/project-novacart.jpg",
+      "cardImageAlt": "NovaCart Marketing Analytics preview",
+      "summaryProblem": "Unclear budget allocation across 1,195 e-commerce marketing campaigns and 220,000+ records.",
+      "summarySolution": "Cleaned and modeled data in PostgreSQL and built a Power BI dashboard comparing ROAS across spend tiers.",
+      "impactLabel": "Impact KPI",
+      "impactValue": "323 low-budget campaigns at 3.26x ROAS vs. 3.05x",
+      "tags": ["PostgreSQL", "Power BI", "Data Cleaning", "ROAS"],
+      "caseStudy": {
+        "context": "E-commerce marketing budget review across 220,000+ transaction and campaign records.",
+        "snapshotImage": "/images/project-novacart.jpg",
+        "snapshotCaption": "Campaign ROAS segmentation across spend tiers in Power BI.",
+        "techStack": "PostgreSQL, Power BI, Data Cleaning, Data Transformation, Data Visualization",
+        "coreBusinessProblem": "Marketing spend across 1,195 campaigns lacked clear ROAS visibility, risking over-allocation to high-spend campaigns.",
+        "approach": "Cleaned formatting errors, handled missing revenue, removed invalid entries in PostgreSQL, and grouped campaigns by spend and ROAS in Power BI.",
+        "outcome": "Identified 323 low-budget campaigns achieving 3.26x ROAS compared to 3.05x on higher-budget campaigns.",
+        "insightsAndRecommendations": "Reallocate incremental budget toward proven low-spend cohorts while auditing high-spend campaigns for creative fatigue."
+      }
+    },
+    {
+      "id": "taskflow",
+      "title": "TaskFlow: Product Analytics",
+      "cardImage": "/images/project-taskflow.jpg",
+      "cardImageAlt": "TaskFlow Product Analytics preview",
+      "summaryProblem": "High free-trial drop-off across 4,980 users and 43,000+ product events.",
+      "summarySolution": "Built SQL funnel & retention queries plus a 5-page Power BI dashboard diagnosing onboarding friction.",
+      "impactLabel": "Impact KPI",
+      "impactValue": "49.4% drop-off before first project identified",
+      "tags": ["SQL", "Power BI", "Cohort Retention", "Funnel"],
+      "caseStudy": {
+        "context": "Self-serve SaaS onboarding analysis covering 43,000+ user events across 4,980 users.",
+        "snapshotImage": "/images/project-taskflow.jpg",
+        "snapshotCaption": "Multi-step activation funnel and weekly cohort retention views.",
+        "techStack": "SQL, PostgreSQL, Power BI, Data Visualization, Funnel & Cohort Analysis",
+        "coreBusinessProblem": "Free-trial signups were not converting into active accounts, with unclear drop-off points.",
+        "approach": "Modeled event funnels and retention cohorts in SQL and built a 5-page Power BI dashboard segmented by user type.",
+        "outcome": "Pinpointed a 49.4% drop-off before users created their first project across all segments.",
+        "insightsAndRecommendations": "Simplify initial workspace setup and test guided first-project templates to lift activation."
+      }
+    },
+    {
+      "id": "automation",
+      "title": "Automated Analytics & n8n Workflows",
+      "cardImage": "/images/project-warehouse.jpg",
+      "cardImageAlt": "Automated AI Analytics & Warehouse preview",
+      "summaryProblem": "Manual reporting, scattered exports, and slow retrieval of operational documentation.",
+      "summarySolution": "Orchestrated ingestion, transformation, and automated reporting workflows using SQL, Python, and n8n.",
+      "impactLabel": "Impact KPI",
+      "impactValue": "Repeatable ingestion & automated QA alerts",
+      "tags": ["n8n", "Python", "Automation", "SQL"],
+      "caseStudy": {
+        "context": "Operational reporting and documentation retrieval across recurring business workflows.",
+        "snapshotImage": "/images/project-warehouse.jpg",
+        "snapshotCaption": "Automated ingestion, validation, and alert routing pipeline.",
+        "techStack": "n8n, Python, SQL, Excel, Data Ingestion, Data Cleaning, Automation",
+        "coreBusinessProblem": "Manual exports, repetitive spreadsheet updates, and slow document lookups delayed weekly decisions.",
+        "approach": "Designed repeatable ingestion and cleaning scripts paired with n8n automations for scheduled syncs and QA alerts.",
+        "outcome": "Reduced manual reporting handoffs and standardized data quality checks before dashboard refresh.",
+        "insightsAndRecommendations": "Expand automated anomaly alerts to revenue and SLA thresholds so exceptions are caught before reviews."
+      }
+    }
+  ],
+  "skills": {
+    "label": "Skills & Stack",
+    "items": [
+      { "name": "SQL", "accent": false },
+      { "name": "Power BI", "accent": false },
+      { "name": "Excel", "accent": false },
+      { "name": "Python", "accent": false },
+      { "name": "n8n", "accent": true },
+      { "name": "Data Ingestion", "accent": false },
+      { "name": "Data Cleaning", "accent": false },
+      { "name": "Data Transformation", "accent": false },
+      { "name": "Data Visualization", "accent": false },
+      { "name": "Automation", "accent": true }
+    ]
+  },
+  "resume": {
+    "eyebrow": "Resume",
+    "title": "Resume",
+    "subtitle": "Preview the resume directly on this page or open the hosted Google Drive PDF copy.",
+    "fileLabel": "MOHAMED QORA.pdf",
+    "meta": "Data Analyst & Analytics Engineer • Giza, Egypt (Open to Remote)",
+    "previewButtonLabel": "Preview Resume",
+    "downloadButtonLabel": "Download Full Resume (PDF)",
+    "url": "https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing",
+    "summary": "Detail-oriented Data Analyst with an Accounting & Business background who transforms raw, messy datasets into clear, actionable recommendations. Experienced in SQL (PostgreSQL), Microsoft Excel, and Power BI, backed by marketing and product analytics projects and Trust & Safety experience at Concentrix.",
+    "experience": [
+      "Concentrix (Egypt) — Content Moderator, Trust & Safety (Mar 2026 – Present): Audit 1,400+ Booking.com listings daily; promoted within 9 months.",
+      "Concentrix (Egypt) — Customer Service Advisor (Jun 2025 – Mar 2026): >95% CSAT across 700+ monthly inquiries."
+    ],
+    "highlights": [
+      "NovaCart: Marketing Analytics — 220,000+ e-commerce records, 1,195 campaigns; 323 low-budget campaigns at 3.26x ROAS.",
+      "TaskFlow: Product Analytics — 43,000+ events across 4,980 users; 49.4% onboarding drop-off identified."
+    ]
+  },
+  "contact": {
+    "headline": "Let’s build data systems your team can trust.",
+    "description": "Open to remote full-time roles in Data Analytics / Analytics Engineering and targeted B2B automation contracts.",
+    "links": [
+      {
+        "label": "Email Me",
+        "href": "https://mail.google.com/mail/?view=cm&fs=1&to=mohamedanwarqora@gmail.com",
+        "variant": "primary"
+      },
+      {
+        "label": "WhatsApp",
+        "href": "https://wa.me/201094286100",
+        "variant": "primary"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/mohamed-qora/",
+        "variant": "secondary"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/MohamedQora?tab=repositories",
+        "variant": "secondary"
+      }
+    ]
+  }
+}

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Qora — Data Analyst &amp; Analytics Engineer</title>
+  <style>
+    :root {
+      --bg-canvas: #01172F;
+      --bg-surface: #041E3C;
+      --bg-surface-elevated: #06264A;
+      --text-primary: #F4F0E4;
+      --text-muted: rgba(244, 240, 228, 0.86);
+      --accent-teal: #00635D;
+      --accent-teal-hover: #007A73;
+      --accent-teal-soft: rgba(0, 99, 93, 0.24);
+      --accent-teal-border: rgba(0, 130, 122, 0.62);
+      --accent-red: #C0392B;
+      --accent-red-hover: #96281B;
+      --accent-red-hover-dark: #781F15;
+      --border-subtle: rgba(244, 240, 228, 0.14);
+      --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --container-max: 1140px;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --section-pad: 96px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body); }
+    body {
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, rgba(244, 240, 228, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 240, 228, 0.045) 1px, transparent 1px),
+        radial-gradient(ellipse 900px 620px at 8% 4%, rgba(0, 99, 93, 0.36) 0%, transparent 62%);
+      background-size: 56px 56px, 56px 56px, 100% 100%;
+      min-height: 100vh; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+    section { padding: var(--section-pad) 0; }
+    h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.025em; line-height: 1.15; }
+    .mono { font-family: var(--font-mono); }
+    .section-header { max-width: 680px; margin-bottom: 52px; }
+    .section-eyebrow {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;
+      background: var(--accent-teal-soft); border: 1px solid var(--accent-teal-border);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .section-title { font-size: clamp(1.9rem, 3.2vw, 2.5rem); font-weight: 700; margin-bottom: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--font-heading); font-size: 0.94rem; font-weight: 600;
+      padding: 12px 22px; border-radius: var(--radius-btn); border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-red), #A93226); color: var(--text-primary); }
+    .btn-secondary { background: var(--accent-teal-soft); color: var(--text-primary); border-color: var(--accent-teal-border); }
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(1, 23, 47, 0.92); border-bottom: 1px solid var(--border-subtle); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 78px; }
+    .brand { font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .hero { padding: 92px 0 84px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 56px; align-items: center; }
+    .hero-title { font-size: clamp(2.35rem, 4.6vw, 3.6rem); font-weight: 800; margin-bottom: 20px; }
+    .hero-title .highlight { background: linear-gradient(transparent 64%, var(--accent-teal) 64%); padding: 0 5px; }
+    .hero-subtitle { font-size: 1.1rem; max-width: 560px; margin-bottom: 34px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .portrait-card { max-width: 360px; aspect-ratio: 4/5; border-radius: 16px; background: var(--bg-surface-elevated); border: 1px solid var(--accent-teal-border); padding: 12px; margin: 0 auto; }
+    .portrait-frame { position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: var(--bg-surface); }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; position: relative; z-index: 2; }
+    .portrait-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; z-index: 1; }
+    .portrait-fallback-initials { width: 84px; height: 84px; border-radius: 50%; border: 1px solid var(--accent-teal-border); display: grid; place-items: center; font-weight: 700; font-size: 1.75rem; }
+    .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .cap-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 28px; }
+    .cap-num { font-family: var(--font-mono); font-size: 0.85rem; background: var(--accent-teal); padding: 4px 10px; border-radius: 6px; display: inline-block; margin-bottom: 14px; }
+    .pas-block { display: grid; gap: 10px; margin-top: 12px; }
+    .pas-item { padding-left: 14px; border-left: 2px solid rgba(244, 240, 228, 0.22); }
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .case-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }
+    .case-media { position: relative; height: 184px; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle); overflow: hidden; }
+    .case-media img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+    .case-media-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; z-index: 1; }
+    .case-body { padding: 24px; display: flex; flex-direction: column; flex: 1; gap: 14px; }
+    .impact-box { background: var(--bg-canvas); border: 1px solid var(--accent-teal-border); border-radius: 8px; padding: 12px 14px; }
+    .impact-label { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; opacity: 0.85; }
+    .impact-value { font-weight: 700; }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .case-tag { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(--accent-teal-border); padding: 3px 8px; border-radius: 4px; }
+    .case-link { margin-top: 6px; padding: 9px 14px; border-radius: 6px; background: var(--accent-red); color: var(--text-primary); border: 0; cursor: pointer; align-self: flex-start; font-weight: 600; }
+    .tech-strip { padding: 28px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .tech-strip-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .tech-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tech-badge { font-family: var(--font-mono); font-size: 0.8rem; border: 1px solid var(--accent-teal-border); padding: 6px 12px; border-radius: 6px; }
+    .tech-badge.bubble-accent { border-radius: 999px; background: var(--accent-teal-soft); }
+    .resume-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 28px; background: var(--bg-surface); border: 1px solid var(--accent-teal-border); border-radius: var(--radius-card); }
+    .site-footer { padding: 84px 0 42px; border-top: 1px solid var(--border-subtle); }
+    .footer-cta-card { background: var(--bg-surface); border: 1px solid var(--accent-teal-border); border-radius: 16px; padding: 48px 36px; text-align: center; margin-bottom: 36px; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.85rem; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(1, 14, 30, 0.84); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog { width: 100%; max-width: 860px; max-height: 88vh; background: var(--bg-surface); border: 1px solid var(--accent-teal-border); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; background: var(--bg-canvas); border-bottom: 1px solid var(--border-subtle); }
+    .modal-body { padding: 24px; overflow-y: auto; display: grid; gap: 16px; }
+    .modal-close { background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+    .project-section-block { background: rgba(1, 23, 47, 0.65); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px; display: grid; gap: 8px; }
+    .project-section-label { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; color: #6EE7DF; }
+    .snapshot-preview { width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; }
+    .cap-list { list-style: none; display: grid; gap: 8px; }
+    @media (max-width: 960px) { .hero-grid, .cases-grid, .cap-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="brandName">Mohamed Qora</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" id="navCta">Work With Me</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title" id="heroTitle">Turning messy business data into <span class="highlight">automated systems</span> &amp; clear decisions.</h1>
+          <p class="hero-subtitle" id="heroSubtitle"></p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" id="heroPrimaryCta">Explore Projects</a>
+            <button type="button" class="btn btn-secondary" id="heroPreviewResume">Preview Resume</button>
+          </div>
+        </div>
+        <div class="portrait-card">
+          <div class="portrait-frame">
+            <div class="portrait-fallback">
+              <div class="portrait-fallback-initials" id="heroInitials">MQ</div>
+              <strong id="heroFallbackName">Mohamed Qora</strong>
+              <span>/images/prof-image.webp</span>
+            </div>
+            <img id="heroProfileImg" src="/images/prof-image.webp" alt="Mohamed Qora Portrait" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" id="servicesEyebrow">What I Deliver</span>
+          <h2 class="section-title" id="servicesTitle">Services</h2>
+          <p id="servicesSubtitle"></p>
+        </div>
+        <div class="cap-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" id="projectsEyebrow">Selected Work</span>
+          <h2 class="section-title" id="projectsTitle">Featured Projects</h2>
+          <p id="projectsSubtitle"></p>
+        </div>
+        <div class="cases-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <div class="tech-strip">
+      <div class="container tech-strip-inner">
+        <span class="mono" id="skillsLabel">Skills &amp; Stack</span>
+        <div class="tech-badges" id="skillsBadges"></div>
+      </div>
+    </div>
+
+    <section id="resume">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" id="resumeEyebrow">Resume</span>
+          <h2 class="section-title" id="resumeTitle">Resume</h2>
+          <p id="resumeSubtitle"></p>
+        </div>
+        <div class="resume-toolbar">
+          <div>
+            <strong id="resumeFileLabel">MOHAMED QORA.pdf</strong>
+            <div class="mono" id="resumeMeta" style="font-size:0.78rem;opacity:0.85;"></div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="openResumeModal">Preview Resume</button>
+            <a class="btn btn-primary" id="resumeDownloadLink" target="_blank" rel="noopener noreferrer">Download Full Resume (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-cta-card">
+        <h2 id="contactHeadline"></h2>
+        <p id="contactDescription" style="margin-top:10px;"></p>
+        <div class="footer-links" id="contactLinks"></div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopyright"></span>
+        <span class="mono" id="footerBuiltBy"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong id="projectModalTitle">Project Case Study</strong>
+        <button type="button" class="modal-close" id="closeProjectModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="project-section-block"><div class="project-section-label">Context</div><p id="csContext"></p></div>
+        <div class="project-section-block">
+          <div class="project-section-label">Dashboard Snapshot</div>
+          <img id="csSnapshotImg" class="snapshot-preview" alt="Dashboard snapshot" onerror="this.style.display='none'" />
+          <p id="csSnapshotCaption"></p>
+        </div>
+        <div class="project-section-block"><div class="project-section-label">Tech Stack</div><p id="csTechStack"></p></div>
+        <div class="project-section-block"><div class="project-section-label">Core Business Problem</div><p id="csProblem"></p></div>
+        <div class="project-section-block"><div class="project-section-label">Approach</div><p id="csApproach"></p></div>
+        <div class="project-section-block"><div class="project-section-label">Outcome</div><p id="csOutcome"></p></div>
+        <div class="project-section-block"><div class="project-section-label">Insights &amp; Recommendations</div><p id="csInsights"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong>Resume Preview — Mohamed Qora</strong>
+        <button type="button" class="modal-close" id="closeResumeModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <div><h4 style="margin-bottom:6px;">Summary</h4><p id="resumeModalSummary"></p></div>
+        <div><h4 style="margin-bottom:6px;">Experience</h4><ul class="cap-list" id="resumeModalExperience"></ul></div>
+        <div><h4 style="margin-bottom:6px;">Featured Projects</h4><ul class="cap-list" id="resumeModalHighlights"></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback data used only if ./content.json cannot be fetched -->
+  <script id="fallback-content" type="application/json">
+  {
+    "site": { "brand": "Mohamed Qora", "title": "Mohamed Qora — Data Analyst & Analytics Engineer", "copyright": "© 2026 Mohamed Qora", "builtBy": "Built with semantic HTML & pure vanilla CSS" },
+    "hero": { "headlinePrefix": "Turning messy business data into", "headlineHighlight": "automated systems", "headlineSuffix": "& clear decisions.", "subtitle": "Data Analyst & Analytics Engineer building reliable SQL data warehouses, Power BI dashboards, and n8n automations.", "profileImage": "/images/prof-image.webp", "profileAlt": "Mohamed Qora Portrait", "initials": "MQ", "primaryCtaLabel": "Explore Projects", "primaryCtaHref": "#projects", "secondaryCtaLabel": "Preview Resume", "ctaButtonLabel": "Work With Me" },
+    "services": { "eyebrow": "What I Deliver", "title": "Services", "subtitle": "Structured data foundations paired with practical automation.", "items": [] },
+    "projectsSection": { "eyebrow": "Selected Work", "title": "Featured Projects", "subtitle": "End-to-end analytics engineering and automation systems.", "ctaLabel": "View Portfolio" },
+    "projects": [
+      { "id": "novacart", "title": "NovaCart: Marketing Analytics", "cardImage": "/images/project-novacart.jpg", "summaryProblem": "Unclear ROAS across 1,195 campaigns.", "summarySolution": "Cleaned data in PostgreSQL and built a Power BI dashboard.", "impactLabel": "Impact KPI", "impactValue": "323 low-budget campaigns at 3.26x ROAS", "tags": ["PostgreSQL", "Power BI", "SQL"], "caseStudy": { "context": "220,000+ e-commerce records.", "snapshotImage": "/images/project-novacart.jpg", "snapshotCaption": "ROAS segmentation.", "techStack": "PostgreSQL, Power BI", "coreBusinessProblem": "Budget allocation lacked ROAS visibility.", "approach": "Cleaned and modeled in SQL.", "outcome": "3.26x ROAS on low-budget campaigns.", "insightsAndRecommendations": "Shift budget to high-ROAS cohorts." } },
+      { "id": "taskflow", "title": "TaskFlow: Product Analytics", "cardImage": "/images/project-taskflow.jpg", "summaryProblem": "Free-trial onboarding drop-off.", "summarySolution": "SQL funnel & 5-page Power BI tracker.", "impactLabel": "Impact KPI", "impactValue": "49.4% drop-off before first project", "tags": ["SQL", "Power BI"], "caseStudy": { "context": "43,000+ events across 4,980 users.", "snapshotImage": "/images/project-taskflow.jpg", "snapshotCaption": "Funnel & retention.", "techStack": "SQL, Power BI", "coreBusinessProblem": "Trial drop-off was unclear.", "approach": "Cohort and funnel SQL queries.", "outcome": "Identified 49.4% onboarding drop-off.", "insightsAndRecommendations": "Simplify setup flow." } },
+      { "id": "automation", "title": "Automated Analytics & n8n Workflows", "cardImage": "/images/project-warehouse.jpg", "summaryProblem": "Manual reporting and exports.", "summarySolution": "n8n + Python + SQL workflows.", "impactLabel": "Impact KPI", "impactValue": "Automated QA & ingestion", "tags": ["n8n", "Python", "SQL"], "caseStudy": { "context": "Recurring reporting pipelines.", "snapshotImage": "/images/project-warehouse.jpg", "snapshotCaption": "Workflow pipeline.", "techStack": "n8n, Python, SQL", "coreBusinessProblem": "Slow manual reporting.", "approach": "Automated ingestion and alerts.", "outcome": "Repeatable pipelines.", "insightsAndRecommendations": "Expand SLA alerts." } }
+    ],
+    "skills": { "label": "Skills & Stack", "items": [{ "name": "SQL" }, { "name": "Power BI" }, { "name": "Excel" }, { "name": "Python" }, { "name": "n8n", "accent": true }] },
+    "resume": { "eyebrow": "Resume", "title": "Resume", "subtitle": "Preview or download PDF.", "fileLabel": "MOHAMED QORA.pdf", "meta": "Giza, Egypt • Open to Remote", "previewButtonLabel": "Preview Resume", "downloadButtonLabel": "Download Full Resume (PDF)", "url": "https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing", "summary": "Data Analyst with Accounting & Business background.", "experience": [], "highlights": [] },
+    "contact": { "headline": "Let's build data systems your team can trust.", "description": "Open to remote roles and contracts.", "links": [] }
+  }
+  </script>
+
+  <script>
+    let portfolioData = null;
+
+    function normalizeImagePath(path) {
+      if (!path) return "";
+      if (/^(https?:\/\/|data:|\/)/i.test(path)) return path;
+      return "/images/" + path.replace(/^(\.\/|images\/)/i, "");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
+
+    function renderPortfolio(data, fetchFailed = false) {
+      portfolioData = data;
+      if (data.site) {
+        document.title = data.site.title || document.title;
+        document.getElementById("brandName").textContent = data.site.brand || "Mohamed Qora";
+        document.getElementById("footerCopyright").textContent = data.site.copyright || "";
+        document.getElementById("footerBuiltBy").textContent = data.site.builtBy || "";
+      }
+      if (data.hero) {
+        document.getElementById("heroTitle").innerHTML =
+          `${escapeHtml(data.hero.headlinePrefix || "")} <span class="highlight">${escapeHtml(data.hero.headlineHighlight || "")}</span> ${escapeHtml(data.hero.headlineSuffix || "")}`;
+        document.getElementById("heroSubtitle").textContent = data.hero.subtitle || "";
+        document.getElementById("heroInitials").textContent = data.hero.initials || "MQ";
+        document.getElementById("heroFallbackName").textContent = (data.site && data.site.brand) || "Mohamed Qora";
+        const img = document.getElementById("heroProfileImg");
+        img.style.display = "block";
+        img.alt = data.hero.profileAlt || "Profile Portrait";
+        img.src = normalizeImagePath(data.hero.profileImage);
+      }
+      if (data.services) {
+        document.getElementById("servicesEyebrow").textContent = data.services.eyebrow || "";
+        document.getElementById("servicesTitle").textContent = data.services.title || "";
+        document.getElementById("servicesSubtitle").textContent = data.services.subtitle || "";
+        document.getElementById("servicesGrid").innerHTML = (data.services.items || []).map((item) => `
+          <div class="cap-card">
+            <span class="cap-num">${escapeHtml(item.number || "")}</span>
+            <h3>${escapeHtml(item.title || "")}</h3>
+            <div class="pas-block">
+              <p class="pas-item">${escapeHtml(item.problem || "")}</p>
+              <p class="pas-item">${escapeHtml(item.agitation || "")}</p>
+              <p class="pas-item">${escapeHtml(item.solution || "")}</p>
+            </div>
+          </div>`).join("");
+      }
+
+      const projects = Array.isArray(data.projects) ? data.projects : [];
+      const projectsGrid = document.getElementById("projectsGrid");
+      const ctaLabel = (data.projectsSection && data.projectsSection.ctaLabel) || "View Portfolio";
+
+      if (!projects.length) {
+        projectsGrid.innerHTML = `<p class="mono" style="opacity:0.8;">No projects found in content.json${fetchFailed ? " (fallback active)" : ""}.</p>`;
+      } else {
+        projectsGrid.innerHTML = projects.map((project, idx) => {
+          const imgSrc = normalizeImagePath(project.cardImage);
+          const tags = (project.tags || []).map((t) => `<span class="case-tag">${escapeHtml(t)}</span>`).join("");
+          return `
+            <article class="case-card">
+              <div class="case-media">
+                <div class="case-media-placeholder"><div class="mono">${escapeHtml(imgSrc.split("/").pop() || "snapshot.jpg")}</div></div>
+                <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(project.title || "")}" onerror="this.style.display='none'" />
+              </div>
+              <div class="case-body">
+                <h3>${escapeHtml(project.title || "")}</h3>
+                <p><strong>Problem:</strong> ${escapeHtml(project.summaryProblem || "")}<br /><strong>Solution:</strong> ${escapeHtml(project.summarySolution || "")}</p>
+                <div class="impact-box"><div class="impact-label">${escapeHtml(project.impactLabel || "Impact KPI")}</div><div class="impact-value">${escapeHtml(project.impactValue || "")}</div></div>
+                <div class="case-tags">${tags}</div>
+                <button type="button" class="case-link" data-project-index="${idx}">${escapeHtml(ctaLabel)} &rarr;</button>
+              </div>
+            </article>`;
+        }).join("");
+        projectsGrid.querySelectorAll("[data-project-index]").forEach((btn) => {
+          btn.addEventListener("click", () => openProjectModal(Number(btn.dataset.projectIndex)));
+        });
+      }
+
+      if (data.skills) {
+        document.getElementById("skillsBadges").innerHTML = (data.skills.items || []).map((s) => {
+          const name = typeof s === "string" ? s : s.name;
+          const cls = typeof s === "object" && s.accent ? " bubble-accent" : "";
+          return `<span class="tech-badge${cls}">${escapeHtml(name || "")}</span>`;
+        }).join("");
+      }
+      if (data.resume) {
+        document.getElementById("resumeFileLabel").textContent = data.resume.fileLabel || "";
+        document.getElementById("resumeMeta").textContent = data.resume.meta || "";
+        document.getElementById("resumeDownloadLink").href = data.resume.url || "#";
+        document.getElementById("resumeModalSummary").textContent = data.resume.summary || "";
+        document.getElementById("resumeModalExperience").innerHTML = (data.resume.experience || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+        document.getElementById("resumeModalHighlights").innerHTML = (data.resume.highlights || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+      }
+      if (data.contact) {
+        document.getElementById("contactHeadline").textContent = data.contact.headline || "";
+        document.getElementById("contactDescription").textContent = data.contact.description || "";
+        document.getElementById("contactLinks").innerHTML = (data.contact.links || []).map((l) =>
+          `<a href="${escapeAttr(l.href || "#")}" target="_blank" rel="noopener noreferrer" class="btn ${l.variant === "secondary" ? "btn-secondary" : "btn-primary"}">${escapeHtml(l.label || "")}</a>`
+        ).join("");
+      }
+    }
+
+    const projectModal = document.getElementById("projectModal");
+    function openProjectModal(index) {
+      const project = (portfolioData && portfolioData.projects && portfolioData.projects[index]);
+      if (!project) return;
+      const cs = project.caseStudy || {};
+      document.getElementById("projectModalTitle").textContent = `${project.title || "Project"} — Case Study`;
+      document.getElementById("csContext").textContent = cs.context || "";
+      document.getElementById("csSnapshotCaption").textContent = cs.snapshotCaption || "";
+      document.getElementById("csTechStack").textContent = cs.techStack || (project.tags || []).join(", ");
+      document.getElementById("csProblem").textContent = cs.coreBusinessProblem || project.summaryProblem || "";
+      document.getElementById("csApproach").textContent = cs.approach || project.summarySolution || "";
+      document.getElementById("csOutcome").textContent = cs.outcome || project.impactValue || "";
+      document.getElementById("csInsights").textContent = cs.insightsAndRecommendations || "";
+      const snap = document.getElementById("csSnapshotImg");
+      snap.style.display = "block";
+      snap.src = normalizeImagePath(cs.snapshotImage || project.cardImage);
+      projectModal.classList.add("open");
+    }
+    document.getElementById("closeProjectModal").addEventListener("click", () => projectModal.classList.remove("open"));
+    projectModal.addEventListener("click", (e) => { if (e.target === projectModal) projectModal.classList.remove("open"); });
+
+    const resumeModal = document.getElementById("resumeModal");
+    [document.getElementById("openResumeModal"), document.getElementById("heroPreviewResume")].forEach((b) => b.addEventListener("click", () => resumeModal.classList.add("open")));
+    document.getElementById("closeResumeModal").addEventListener("click", () => resumeModal.classList.remove("open"));
+    resumeModal.addEventListener("click", (e) => { if (e.target === resumeModal) resumeModal.classList.remove("open"); });
+
+    fetch("./content.json", { cache: "no-store" })
+      .then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+      .then((data) => renderPortfolio(data, false))
+      .catch((err) => {
+        console.warn("Using fallback content because content.json failed to load:", err);
+        const fallback = JSON.parse(document.getElementById("fallback-content").textContent);
+        renderPortfolio(fallback, true);
+      });
+  </script>
+</body>
+</html>
