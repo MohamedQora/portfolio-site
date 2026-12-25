@@ -10,7 +10,7 @@
     "headlineHighlight": "automated systems",
     "headlineSuffix": "& clear decisions.",
     "subtitle": "Data Analyst & Analytics Engineer with an Accounting & Business background, building reliable SQL data warehouses, executive Power BI dashboards, and AI-powered workflow automations that eliminate manual reporting.",
-    "profileImage": "/images/prof-image.webp",
+    "profileImage": "/images/Cinematic Navy Suit Headshot.png",
     "profileAlt": "Mohamed Qora Portrait",
     "initials": "MQ",
     "primaryCtaLabel": "Explore Projects",
@@ -63,13 +63,17 @@
     {
       "id": "novacart",
       "title": "NovaCart: Marketing Analytics",
-      "cardImage": "/images/project-novacart.jpg",
       "cardImageAlt": "NovaCart Marketing Analytics preview",
       "summaryProblem": "Unclear budget allocation across 1,195 e-commerce marketing campaigns and 220,000+ records.",
       "summarySolution": "Cleaned and modeled data in PostgreSQL and built a Power BI dashboard comparing ROAS across spend tiers.",
       "impactLabel": "Impact KPI",
       "impactValue": "323 low-budget campaigns at 3.26x ROAS vs. 3.05x",
-      "tags": ["PostgreSQL", "Power BI", "Data Cleaning", "ROAS"],
+      "tags": [
+        "PostgreSQL",
+        "Power BI",
+        "Data Cleaning",
+        "ROAS"
+      ],
       "caseStudy": {
         "context": "E-commerce marketing budget review across 220,000+ transaction and campaign records.",
         "snapshotImage": "/images/project-novacart.jpg",
@@ -90,7 +94,12 @@
       "summarySolution": "Built SQL funnel & retention queries plus a 5-page Power BI dashboard diagnosing onboarding friction.",
       "impactLabel": "Impact KPI",
       "impactValue": "49.4% drop-off before first project identified",
-      "tags": ["SQL", "Power BI", "Cohort Retention", "Funnel"],
+      "tags": [
+        "SQL",
+        "Power BI",
+        "Cohort Retention",
+        "Funnel"
+      ],
       "caseStudy": {
         "context": "Self-serve SaaS onboarding analysis covering 43,000+ user events across 4,980 users.",
         "snapshotImage": "/images/project-taskflow.jpg",
@@ -111,7 +120,12 @@
       "summarySolution": "Orchestrated ingestion, transformation, and automated reporting workflows using SQL, Python, and n8n.",
       "impactLabel": "Impact KPI",
       "impactValue": "Repeatable ingestion & automated QA alerts",
-      "tags": ["n8n", "Python", "Automation", "SQL"],
+      "tags": [
+        "n8n",
+        "Python",
+        "Automation",
+        "SQL"
+      ],
       "caseStudy": {
         "context": "Operational reporting and documentation retrieval across recurring business workflows.",
         "snapshotImage": "/images/project-warehouse.jpg",
@@ -127,16 +141,46 @@
   "skills": {
     "label": "Skills & Stack",
     "items": [
-      { "name": "SQL", "accent": false },
-      { "name": "Power BI", "accent": false },
-      { "name": "Excel", "accent": false },
-      { "name": "Python", "accent": false },
-      { "name": "n8n", "accent": true },
-      { "name": "Data Ingestion", "accent": false },
-      { "name": "Data Cleaning", "accent": false },
-      { "name": "Data Transformation", "accent": false },
-      { "name": "Data Visualization", "accent": false },
-      { "name": "Automation", "accent": true }
+      {
+        "name": "SQL",
+        "accent": false
+      },
+      {
+        "name": "Power BI",
+        "accent": false
+      },
+      {
+        "name": "Excel",
+        "accent": false
+      },
+      {
+        "name": "Python",
+        "accent": false
+      },
+      {
+        "name": "n8n",
+        "accent": true
+      },
+      {
+        "name": "Data Ingestion",
+        "accent": false
+      },
+      {
+        "name": "Data Cleaning",
+        "accent": false
+      },
+      {
+        "name": "Data Transformation",
+        "accent": false
+      },
+      {
+        "name": "Data Visualization",
+        "accent": false
+      },
+      {
+        "name": "Automation",
+        "accent": true
+      }
     ]
   },
   "resume": {
@@ -146,7 +190,6 @@
     "fileLabel": "MOHAMED QORA.pdf",
     "meta": "Data Analyst & Analytics Engineer • Giza, Egypt (Open to Remote)",
     "previewButtonLabel": "Preview Resume",
-    "downloadButtonLabel": "Download Full Resume (PDF)",
     "url": "https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing",
     "summary": "Detail-oriented Data Analyst with an Accounting & Business background who transforms raw, messy datasets into clear, actionable recommendations. Experienced in SQL (PostgreSQL), Microsoft Excel, and Power BI, backed by marketing and product analytics projects and Trust & Safety experience at Concentrix.",
     "experience": [
