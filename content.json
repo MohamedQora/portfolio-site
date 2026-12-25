@@ -136,6 +136,24 @@
         "outcome": "Reduced manual reporting handoffs and standardized data quality checks before dashboard refresh.",
         "insightsAndRecommendations": "Expand automated anomaly alerts to revenue and SLA thresholds so exceptions are caught before reviews."
       }
+    },
+    {
+      "id": "wsef",
+      "title": "afd",
+      "cardImageAlt": "afd",
+      "summaryProblem": "asf",
+      "summarySolution": "af",
+      "impactLabel": "afd",
+      "impactValue": "asdf",
+      "caseStudy": {
+        "context": "afd",
+        "snapshotCaption": "afsd",
+        "techStack": "af",
+        "coreBusinessProblem": "aswdf",
+        "approach": "asfd",
+        "outcome": "af",
+        "insightsAndRecommendations": "af"
+      }
     }
   ],
   "skills": {
