@@ -1,0 +1,263 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: portfolio_content
+    label: Portfolio Content
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: site
+        label: Site Settings
+        type: object
+        fields:
+          - name: brand
+            label: Brand Name
+            type: string
+          - name: title
+            label: Browser Title
+            type: string
+          - name: copyright
+            label: Copyright Line
+            type: string
+          - name: builtBy
+            label: Footer Note
+            type: string
+
+      - name: hero
+        label: Hero Section
+        type: object
+        fields:
+          - name: headlinePrefix
+            label: Headline Prefix
+            type: string
+          - name: headlineHighlight
+            label: Headline Highlight
+            type: string
+          - name: headlineSuffix
+            label: Headline Suffix
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: profileImage
+            label: Profile Image
+            type: image
+          - name: profileAlt
+            label: Profile Image Alt
+            type: string
+          - name: initials
+            label: Fallback Initials
+            type: string
+          - name: primaryCtaLabel
+            label: Primary CTA Label
+            type: string
+          - name: primaryCtaHref
+            label: Primary CTA Link
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary CTA Label
+            type: string
+          - name: ctaButtonLabel
+            label: Header CTA Label
+            type: string
+
+      - name: services
+        label: Services Section
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: items
+            label: Service Cards
+            type: object
+            list: true
+            fields:
+              - name: number
+                label: Number
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: problem
+                label: Problem
+                type: text
+              - name: agitation
+                label: Agitation
+                type: text
+              - name: solution
+                label: Solution
+                type: text
+
+      - name: projectsSection
+        label: Projects Section Header
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: ctaLabel
+            label: Card Button Label
+            type: string
+
+      - name: projects
+        label: Featured Projects
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Project ID
+            type: string
+          - name: title
+            label: Project Title
+            type: string
+          - name: cardImage
+            label: Card Thumbnail Image
+            type: image
+          - name: cardImageAlt
+            label: Card Thumbnail Alt
+            type: string
+          - name: summaryProblem
+            label: Summary Problem
+            type: text
+          - name: summarySolution
+            label: Summary Solution
+            type: text
+          - name: impactLabel
+            label: Impact KPI Label
+            type: string
+          - name: impactValue
+            label: Impact KPI Value
+            type: string
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: caseStudy
+            label: Case Study Popup Details
+            type: object
+            fields:
+              - name: context
+                label: Context
+                type: text
+              - name: snapshotImage
+                label: Dashboard Snapshot Image
+                type: image
+              - name: snapshotCaption
+                label: Dashboard Snapshot Caption
+                type: text
+              - name: techStack
+                label: Tech Stack
+                type: text
+              - name: coreBusinessProblem
+                label: Core Business Problem
+                type: text
+              - name: approach
+                label: Approach
+                type: text
+              - name: outcome
+                label: Outcome
+                type: text
+              - name: insightsAndRecommendations
+                label: Insights & Recommendations
+                type: text
+
+      - name: skills
+        label: Skills & Stack
+        type: object
+        fields:
+          - name: label
+            label: Strip Label
+            type: string
+          - name: items
+            label: Skills
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Skill Name
+                type: string
+              - name: accent
+                label: Highlight Pill
+                type: boolean
+
+      - name: resume
+        label: Resume Section
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: fileLabel
+            label: File Label
+            type: string
+          - name: meta
+            label: Meta Line
+            type: string
+          - name: previewButtonLabel
+            label: Preview Button Label
+            type: string
+          - name: url
+            label: Resume URL
+            type: string
+          - name: summary
+            label: Modal Summary
+            type: text
+          - name: experience
+            label: Experience Items
+            type: text
+            list: true
+          - name: highlights
+            label: Project Highlights
+            type: text
+            list: true
+
+      - name: contact
+        label: Contact Footer
+        type: object
+        fields:
+          - name: headline
+            label: Headline
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: links
+            label: Contact Links
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: href
+                label: URL
+                type: string
+              - name: variant
+                label: Button Style
+                type: select
+                options:
+                  values:
+                    - primary
+                    - secondary
