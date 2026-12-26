@@ -6,133 +6,104 @@
     "builtBy": "By Mohamed Qora"
   },
   "hero": {
-    "headlineHighlight": "You have Messy data!",
+    "headlinePrefix": "Do you have",
+    "headlineHighlight": " Messy data?",
     "subtitle": "I turn them into clean data, clear dashboards, and automated reports for e-commerce and retail",
     "profileImage": "/images/Cinematic Navy Suit Headshot.png",
     "profileAlt": "Mohamed Qora Portrait",
     "initials": "MQ",
-    "primaryCtaLabel": "Explore Projects",
+    "primaryCtaLabel": "Proof of work",
     "primaryCtaHref": "#projects",
     "secondaryCtaLabel": "Preview Resume",
     "ctaButtonLabel": "Work With Me"
   },
   "services": {
-    "eyebrow": "What I Deliver",
+    "eyebrow": "From messy exports to reports you can trust",
     "title": "Services",
-    "subtitle": "Structured data foundations paired with practical automation so your team makes decisions from trusted numbers.",
+    "subtitle": "I help e-commerce teams clean their data, see what matters, and stop building reports by hand.",
     "items": [
       {
         "number": "01",
-        "title": "BI & Executive Dashboards",
-        "problem": "Your revenue, marketing, and operations numbers live in disconnected spreadsheets.",
-        "agitation": "Every weekly meeting turns into a debate over whose report is right—costing you days of slow, reactive decisions.",
-        "solution": "Decision-ready Power BI dashboards built on clean star schemas and fast DAX measures with automated refreshes."
+        "title": "Data Cleaning & Preparation",
+        "problem": "Your store's data is messy, scattered, and hard to understand.",
+        "agitation": "It's difficult to see what's really happening in your business, and fixing everything by hand takes hours.",
+        "solution": "Turn messy files into clear, organized data you can work with."
       },
       {
         "number": "02",
-        "title": "Data Warehousing & Modeling",
-        "problem": "Raw CRM, ERP, and CSV exports pile up with no consistent structure or history.",
-        "agitation": "Reporting breaks every time a column changes, forcing your team to rebuild fragile queries from scratch.",
-        "solution": "A scalable Medallion-architecture PostgreSQL warehouse with tested, modular SQL models that stay reliable as you grow."
+        "title": "Executive Dashboards",
+        "problem": "Your business numbers are spread across different files, leaving you without a clear picture of how your business is doing.",
+        "agitation": "Putting them together makes every meeting harder.",
+        "solution": "Get one clear view of your business without jumping between spreadsheets.\nSee what's working, what's not, and where to take action."
       },
       {
         "number": "03",
-        "title": "AI & Workflow Automation",
-        "problem": "Your team still copies data between tools, updates trackers manually, and digs through PDFs for answers.",
-        "agitation": "Repetitive busywork burns hours every week and slows down follow-ups, insights, and execution.",
-        "solution": "End-to-end n8n automations, API syncs, and AI agents with RAG search that deliver instant answers and automated alerts."
-      },
-      {
-        "number": "04",
-        "title": "Data Cleaning & Preparation",
-        "problem": "Duplicate records, missing fields, and mismatched formats silently corrupt your datasets.",
-        "agitation": "Even the best dashboard fails when it runs on dirty data—leading to wasted ad spend and flawed forecasts.",
-        "solution": "Repeatable Python (Pandas) and Excel/Power Query cleaning pipelines that turn noisy files into audit-ready tables."
+        "title": "Automated Reports",
+        "problem": "You spend hours preparing the same report every week.",
+        "agitation": "The work keeps coming back, even when nothing changes.",
+        "solution": "Get reports ready automatically, saving time and reducing the risk of errors."
       }
     ]
   },
   "projectsSection": {
-    "eyebrow": "Selected Work",
-    "title": "Featured Projects",
-    "subtitle": "End-to-end analytics engineering and automation systems designed for accuracy, speed, and measurable business ROI.",
+    "eyebrow": "My Work",
+    "title": "Projects",
+    "subtitle": "Data projects that turn messy information into clear insights, save time, and help businesses make better decisions.",
     "ctaLabel": "View Portfolio"
   },
   "projects": [
     {
-      "id": "novacart",
-      "title": "NovaCart: Marketing Analytics",
-      "cardImageAlt": "NovaCart Marketing Analytics preview",
-      "summaryProblem": "Unclear budget allocation across 1,195 e-commerce marketing campaigns and 220,000+ records.",
-      "summarySolution": "Cleaned and modeled data in PostgreSQL and built a Power BI dashboard comparing ROAS across spend tiers.",
-      "impactLabel": "Impact KPI",
-      "impactValue": "323 low-budget campaigns at 3.26x ROAS vs. 3.05x",
+      "title": "Sales Performance Analysis",
+      "cardImage": "/images/product report.png",
+      "cardImageAlt": "Sales Performance Analysis",
+      "summaryProblem": "Sales were growing, but it was unclear what drives profit and where the business should focus.",
+      "summarySolution": "Organized sales data and built a 3-page interactive dashboard to track sales, products, and customers.",
+      "impactLabel": "Sales Analyzed",
+      "impactValue": "$29.36M",
       "tags": [
         "PostgreSQL",
         "Power BI",
         "Data Cleaning",
-        "ROAS"
+        "DAX",
+        "Business intelligence"
       ],
       "caseStudy": {
-        "context": "E-commerce marketing budget review across 220,000+ transaction and campaign records.",
-        "snapshotImage": "/images/project-novacart.jpg",
-        "snapshotCaption": "Campaign ROAS segmentation across spend tiers in Power BI.",
-        "techStack": "PostgreSQL, Power BI, Data Cleaning, Data Transformation, Data Visualization",
-        "coreBusinessProblem": "Marketing spend across 1,195 campaigns lacked clear ROAS visibility, risking over-allocation to high-spend campaigns.",
-        "approach": "Cleaned formatting errors, handled missing revenue, removed invalid entries in PostgreSQL, and grouped campaigns by spend and ROAS in Power BI.",
-        "outcome": "Identified 323 low-budget campaigns achieving 3.26x ROAS compared to 3.05x on higher-budget campaigns.",
-        "insightsAndRecommendations": "Reallocate incremental budget toward proven low-spend cohorts while auditing high-spend campaigns for creative fatigue."
+        "context": "A retail company selling bikes, accessories, and clothing wanted to better understand its sales performance.\nThe dataset covers $29.36M in sales, 28K orders, and 18.4K+ customers between 2010 and 2014.",
+        "snapshotImage": "/images/sales overview.png",
+        "snapshotCaption": "Sales analysis",
+        "techStack": "- PostgreSQL: Cleaned, organized, and prepared the data for analysis.\n- Power BI & DAX: Built calculations, KPIs, and interactive dashboards.",
+        "coreBusinessProblem": "Sales were growing fast, but the company needed to understand:\n- Which products generate the most sales and profit?\n- Which markets and customers contribute the most?\n- Where should the business focus to improve performance?",
+        "approach": "- Organized raw data into three layers: Raw → Clean → Analysis-Ready.\n- Connected sales data to customers, products, and dates.\n- Measured sales, profit, growth, margins, and customer performance.\n- Built three interactive dashboard pages: Sales, Products, and Customers.",
+        "outcome": "A single interactive report that reveals what sells, what earns, and who buys, helping the business identify opportunities and make better decisions.",
+        "insightsAndRecommendations": "Product Performance\n\nBikes bring 96.4% of total sales with a 39.2% profit margin, while accessories have a higher margin of 62.8%. Some clothing items have margins as low as 22–23%.\nOffer accessories with every bike and review the prices and costs of low-profit clothing items.\n\n\nMarket Performance\n\nThe US and Australia bring 63% of total sales.\nFocus on keeping these markets strong while looking for ways to grow in other markets.\n\n\nCustomer Performance\nThe top 20% of customers bring 66% of total sales.\nReward these customers with special offers to encourage them to keep buying.\n\n\nSeasonal Sales\nSales are highest in June and December.\nPrepare enough stock 6–8 weeks before these busy months."
       }
     },
     {
       "id": "taskflow",
-      "title": "TaskFlow: Product Analytics",
-      "cardImage": "/images/project-taskflow.jpg",
+      "title": "Funnel Analysis, Cohort Analysis, and Retention",
+      "cardImage": "/images/2. Churn analysis.png",
       "cardImageAlt": "TaskFlow Product Analytics preview",
-      "summaryProblem": "High free-trial drop-off across 4,980 users and 43,000+ product events.",
-      "summarySolution": "Built SQL funnel & retention queries plus a 5-page Power BI dashboard diagnosing onboarding friction.",
-      "impactLabel": "Impact KPI",
-      "impactValue": "49.4% drop-off before first project identified",
+      "summaryProblem": "Most free-trial users never become paying customers, and it was unclear where they drop off or what makes them pay.",
+      "summarySolution": "Analyzed the signup journey, user activity, and retention through a 5-page interactive dashboard.",
+      "impactLabel": "Trial-to-Paid Conversion",
+      "impactValue": "6.5% of Free-Trial Users Became Paying Customers",
       "tags": [
-        "SQL",
+        "PostgreSQL",
         "Power BI",
         "Cohort Retention",
-        "Funnel"
+        "Funnel Analysis",
+        "DAX",
+        "Customer Retention"
       ],
       "caseStudy": {
-        "context": "Self-serve SaaS onboarding analysis covering 43,000+ user events across 4,980 users.",
-        "snapshotImage": "/images/project-taskflow.jpg",
-        "snapshotCaption": "Multi-step activation funnel and weekly cohort retention views.",
-        "techStack": "SQL, PostgreSQL, Power BI, Data Visualization, Funnel & Cohort Analysis",
-        "coreBusinessProblem": "Free-trial signups were not converting into active accounts, with unclear drop-off points.",
-        "approach": "Modeled event funnels and retention cohorts in SQL and built a 5-page Power BI dashboard segmented by user type.",
-        "outcome": "Pinpointed a 49.4% drop-off before users created their first project across all segments.",
-        "insightsAndRecommendations": "Simplify initial workspace setup and test guided first-project templates to lift activation."
-      }
-    },
-    {
-      "id": "automation",
-      "title": "Automated Analytics & n8n Workflows",
-      "cardImage": "/images/project-warehouse.jpg",
-      "cardImageAlt": "Automated AI Analytics & Warehouse preview",
-      "summaryProblem": "Manual reporting, scattered exports, and slow retrieval of operational documentation.",
-      "summarySolution": "Orchestrated ingestion, transformation, and automated reporting workflows using SQL, Python, and n8n.",
-      "impactLabel": "Impact KPI",
-      "impactValue": "Repeatable ingestion & automated QA alerts",
-      "tags": [
-        "n8n",
-        "Python",
-        "Automation",
-        "SQL"
-      ],
-      "caseStudy": {
-        "context": "Operational reporting and documentation retrieval across recurring business workflows.",
-        "snapshotImage": "/images/project-warehouse.jpg",
-        "snapshotCaption": "Automated ingestion, validation, and alert routing pipeline.",
-        "techStack": "n8n, Python, SQL, Excel, Data Ingestion, Data Cleaning, Automation",
-        "coreBusinessProblem": "Manual exports, repetitive spreadsheet updates, and slow document lookups delayed weekly decisions.",
-        "approach": "Designed repeatable ingestion and cleaning scripts paired with n8n automations for scheduled syncs and QA alerts.",
-        "outcome": "Reduced manual reporting handoffs and standardized data quality checks before dashboard refresh.",
-        "insightsAndRecommendations": "Expand automated anomaly alerts to revenue and SLA thresholds so exceptions are caught before reviews."
+        "context": "TaskFlow is a project management tool for small teams that offers a 14-day free trial.\n\nThe simulated dataset covers 4,980 signups, tracking users from registration to payment or cancellation.",
+        "snapshotImage": "/images/3. Cohort analysis.png",
+        "snapshotCaption": "Cohort Analysis",
+        "techStack": "- PostgreSQL: Cleaned, organized, and analyzed user activity data.\n- Power BI & DAX: Built calculations, KPIs, and interactive dashboards.",
+        "coreBusinessProblem": "Most users signed up for a free trial but never became paying customers.\n\nThe business needed to understand:\n- Where do users stop using the product?\n- What actions make users more likely to pay?\n- How many customers leave after becoming paid users?",
+        "approach": "- Checked and cleaned the data.\n- Tracked each user from signup to payment.\n- Measured onboarding progress and trial conversion.\n- Analyzed cancellations and weekly return rates.\n- Compared user behavior across different channels and company sizes.",
+        "outcome": "A 5-page interactive dashboard showing where users drop off, what actions are linked to paid subscriptions, and how customers behave over time.",
+        "insightsAndRecommendations": "Onboarding Progress\n\nOnly 51% of users who start onboarding create a project.\nMake onboarding shorter and guide users directly toward creating their first project.\n\n\nTeam Engagement\n\nOnly 49% of users who create a project invite a teammate.\nEncourage users to invite a teammate immediately after creating their first project.\n\n\nTrial Conversion\n\nUsers who create a project and invite a teammate are much more likely to pay: 29% compared to less than 1% for other users.\nMake these two actions the main goals of the free trial.\n\n\nUser Drop-Off\nDrop-off after onboarding is similar across different channels and company sizes.\nFocus on improving the product experience for all users before targeting specific groups.\n\n\nCustomer Cancellation\n22% of paid users cancelled their subscriptions.\nFind out why customers are leaving before deciding what changes to make."
       }
     }
   ],
@@ -182,14 +153,14 @@
     ]
   },
   "resume": {
-    "eyebrow": "Resume",
-    "title": "Resume",
-    "subtitle": "Preview the resume directly on this page or open the hosted Google Drive PDF copy.",
+    "eyebrow": "What do I do?",
+    "title": "About",
+    "subtitle": "I help retail and e-commerce businesses get a clear picture of what's happening in their business.\n\nWhen information is spread across different files, it's hard to see the full picture. Bringing everything together and preparing reports by hand takes time.\n\nI organize your data, build easy-to-read dashboards, and automate reports so you can find the information you need without digging through spreadsheets or preparing the same reports again and again.\n\nI start with what you need to know, then build a solution around your data and the tools you already use.",
     "fileLabel": "MOHAMED QORA.pdf",
-    "meta": "Data Analyst & Analytics Engineer • Giza, Egypt (Open to Remote)",
+    "meta": "Data Analyst",
     "previewButtonLabel": "Preview Resume",
     "url": "https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing",
-    "summary": "Detail-oriented Data Analyst with an Accounting & Business background who transforms raw, messy datasets into clear, actionable recommendations. Experienced in SQL (PostgreSQL), Microsoft Excel, and Power BI, backed by marketing and product analytics projects and Trust & Safety experience at Concentrix.",
+    "summary": "I’m a Data Analyst with a background in accounting and business. I help turn messy data into clear information that businesses can use to make better decisions.\n\nI work with SQL (PostgreSQL), Excel, and Power BI to organize data, find useful patterns, and build clear reports and dashboards.\n\nMy portfolio includes marketing and product analytics projects, alongside my experience in Trust & Safety at Concentrix.",
     "experience": [
       "Concentrix (Egypt) — Content Moderator, Trust & Safety (Mar 2026 – Present): Audit 1,400+ Booking.com listings daily; promoted within 9 months.",
       "Concentrix (Egypt) — Customer Service Advisor (Jun 2025 – Mar 2026): >95% CSAT across 700+ monthly inquiries."
