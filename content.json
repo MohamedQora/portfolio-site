@@ -3,12 +3,11 @@
     "brand": "Mohamed Qora",
     "title": "Mohamed Qora — Data Analyst",
     "copyright": "© 2026 Mohamed Qora",
-    "builtBy": "Built with semantic HTML & pure vanilla CSS"
+    "builtBy": "By Mohamed Qora"
   },
   "hero": {
-    "headlinePrefix": "Turning messy business data into",
-    "headlineHighlight": "automated systems",
-    "headlineSuffix": "& clear decisions.",
+    "headlinePrefix": "Messy data and endless spreadsheets?",
+    "headlineSuffix": "I turn them into clean data, clear dashboards, and automated reports for e-commerce and retail",
     "subtitle": "Data Analyst & Analytics Engineer with an Accounting & Business background, building reliable SQL data warehouses, executive Power BI dashboards, and AI-powered workflow automations that eliminate manual reporting.",
     "profileImage": "/images/Cinematic Navy Suit Headshot.png",
     "profileAlt": "Mohamed Qora Portrait",
@@ -135,24 +134,6 @@
         "approach": "Designed repeatable ingestion and cleaning scripts paired with n8n automations for scheduled syncs and QA alerts.",
         "outcome": "Reduced manual reporting handoffs and standardized data quality checks before dashboard refresh.",
         "insightsAndRecommendations": "Expand automated anomaly alerts to revenue and SLA thresholds so exceptions are caught before reviews."
-      }
-    },
-    {
-      "id": "wsef",
-      "title": "afd",
-      "cardImageAlt": "afd",
-      "summaryProblem": "asf",
-      "summarySolution": "af",
-      "impactLabel": "afd",
-      "impactValue": "asdf",
-      "caseStudy": {
-        "context": "afd",
-        "snapshotCaption": "afsd",
-        "techStack": "af",
-        "coreBusinessProblem": "aswdf",
-        "approach": "asfd",
-        "outcome": "af",
-        "insightsAndRecommendations": "af"
       }
     }
   ],
