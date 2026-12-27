@@ -55,7 +55,6 @@
     {
       "title": "Sales Performance Analysis",
       "cardImage": "/images/product report.png",
-      "gallery": [],
       "cardImageAlt": "Sales Performance Analysis",
       "summaryProblem": "Sales were growing, but it was unclear what drives profit and where the business should focus.",
       "summarySolution": "Organized sales data and built a 3-page interactive dashboard to track sales, products, and customers.",
@@ -71,7 +70,10 @@
       "caseStudy": {
         "context": "A retail company selling bikes, accessories, and clothing wanted to better understand its sales performance.\nThe dataset covers $29.36M in sales, 28K orders, and 18.4K+ customers between 2010 and 2014.",
         "snapshotImage": "/images/sales overview.png",
-        "snapshotImages": [],
+        "snapshotImages": [
+          "/images/product report.png",
+          "/images/customer report.png"
+        ],
         "snapshotCaption": "Sales analysis",
         "techStack": "- PostgreSQL: Cleaned, organized, and prepared the data for analysis.\n- Power BI & DAX: Built calculations, KPIs, and interactive dashboards.",
         "coreBusinessProblem": "Sales were growing fast, but the company needed to understand:\n- Which products generate the most sales and profit?\n- Which markets and customers contribute the most?\n- Where should the business focus to improve performance?",
@@ -84,7 +86,6 @@
       "id": "taskflow",
       "title": "Funnel Analysis, Cohort Analysis, and Retention",
       "cardImage": "/images/2. Churn analysis.png",
-      "gallery": [],
       "cardImageAlt": "TaskFlow Product Analytics preview",
       "summaryProblem": "Most free-trial users never become paying customers, and it was unclear where they drop off or what makes them pay.",
       "summarySolution": "Analyzed the signup journey, user activity, and retention through a 5-page interactive dashboard.",
@@ -101,7 +102,12 @@
       "caseStudy": {
         "context": "TaskFlow is a project management tool for small teams that offers a 14-day free trial.\n\nThe simulated dataset covers 4,980 signups, tracking users from registration to payment or cancellation.",
         "snapshotImage": "/images/3. Cohort analysis.png",
-        "snapshotImages": [],
+        "snapshotImages": [
+          "/images/1. Funnel analysis.png",
+          "/images/2. Churn analysis.png",
+          "/images/4. KPIs Summary.png",
+          "/images/5. Onboarding.png"
+        ],
         "snapshotCaption": "Cohort Analysis",
         "techStack": "- PostgreSQL: Cleaned, organized, and analyzed user activity data.\n- Power BI & DAX: Built calculations, KPIs, and interactive dashboards.",
         "coreBusinessProblem": "Most users signed up for a free trial but never became paying customers.\n\nThe business needed to understand:\n- Where do users stop using the product?\n- What actions make users more likely to pay?\n- How many customers leave after becoming paid users?",
