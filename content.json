@@ -71,6 +71,7 @@
       "caseStudy": {
         "context": "A retail company selling bikes, accessories, and clothing wanted to better understand its sales performance.\nThe dataset covers $29.36M in sales, 28K orders, and 18.4K+ customers between 2010 and 2014.",
         "snapshotImage": "/images/sales overview.png",
+        "snapshotImages": [],
         "snapshotCaption": "Sales analysis",
         "techStack": "- PostgreSQL: Cleaned, organized, and prepared the data for analysis.\n- Power BI & DAX: Built calculations, KPIs, and interactive dashboards.",
         "coreBusinessProblem": "Sales were growing fast, but the company needed to understand:\n- Which products generate the most sales and profit?\n- Which markets and customers contribute the most?\n- Where should the business focus to improve performance?",
@@ -100,6 +101,7 @@
       "caseStudy": {
         "context": "TaskFlow is a project management tool for small teams that offers a 14-day free trial.\n\nThe simulated dataset covers 4,980 signups, tracking users from registration to payment or cancellation.",
         "snapshotImage": "/images/3. Cohort analysis.png",
+        "snapshotImages": [],
         "snapshotCaption": "Cohort Analysis",
         "techStack": "- PostgreSQL: Cleaned, organized, and analyzed user activity data.\n- Power BI & DAX: Built calculations, KPIs, and interactive dashboards.",
         "coreBusinessProblem": "Most users signed up for a free trial but never became paying customers.\n\nThe business needed to understand:\n- Where do users stop using the product?\n- What actions make users more likely to pay?\n- How many customers leave after becoming paid users?",

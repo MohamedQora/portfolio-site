@@ -600,7 +600,12 @@
       line-height: 1.65;
       color: var(--text-primary);
     }
-    .snapshot-preview {
+    .snapshot-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 14px;
+    }
+    .snapshot-gallery img {
       width: 100%;
       max-height: 360px;
       object-fit: contain;
@@ -848,8 +853,8 @@
         </div>
 
         <div class="project-section-block">
-          <div class="project-section-label">Dashboard Snapshot</div>
-          <img id="csSnapshotImg" class="snapshot-preview" alt="Dashboard snapshot preview" onerror="this.style.display='none'" />
+          <div class="project-section-label">Dashboard Snapshots</div>
+          <div id="csSnapshotGallery" class="snapshot-gallery"></div>
           <p class="project-read-text" id="csSnapshotCaption"></p>
         </div>
 
@@ -992,6 +997,7 @@
         "caseStudy": {
           "context": "E-commerce marketing budget review across 220,000+ transaction and campaign records.",
           "snapshotImage": "/images/project-novacart.jpg",
+          "snapshotImages": [],
           "snapshotCaption": "Campaign ROAS segmentation across spend tiers in Power BI.",
           "techStack": "PostgreSQL, Power BI, Data Cleaning, Data Transformation, Data Visualization",
           "coreBusinessProblem": "Marketing spend across 1,195 campaigns lacked clear ROAS visibility, risking over-allocation to high-spend campaigns.",
@@ -1014,6 +1020,7 @@
         "caseStudy": {
           "context": "Self-serve SaaS onboarding analysis covering 43,000+ user events across 4,980 users.",
           "snapshotImage": "/images/project-taskflow.jpg",
+          "snapshotImages": [],
           "snapshotCaption": "Multi-step activation funnel and weekly cohort retention views.",
           "techStack": "SQL, PostgreSQL, Power BI, Data Visualization, Funnel & Cohort Analysis",
           "coreBusinessProblem": "Free-trial signups were not converting into active accounts, with unclear drop-off points.",
@@ -1036,6 +1043,7 @@
         "caseStudy": {
           "context": "Operational reporting and documentation retrieval across recurring business workflows.",
           "snapshotImage": "/images/project-warehouse.jpg",
+          "snapshotImages": [],
           "snapshotCaption": "Automated ingestion, validation, and alert routing pipeline.",
           "techStack": "n8n, Python, SQL, Excel, Data Ingestion, Data Cleaning, Automation",
           "coreBusinessProblem": "Manual exports, repetitive spreadsheet updates, and slow document lookups delayed weekly decisions.",
@@ -1311,10 +1319,24 @@
       document.getElementById("csOutcome").textContent = cs.outcome || project.impactValue || "";
       document.getElementById("csInsights").textContent = cs.insightsAndRecommendations || "";
 
-      const snapshotImg = document.getElementById("csSnapshotImg");
-      const snapSrc = normalizeImagePath(cs.snapshotImage || project.cardImage);
-      snapshotImg.style.display = snapSrc ? "block" : "none";
-      snapshotImg.src = snapSrc;
+      const snapshotImages = Array.isArray(cs.snapshotImages)
+        ? cs.snapshotImages.filter((image) => typeof image === "string" && image.trim())
+        : [];
+      const legacySnapshot = typeof cs.snapshotImage === "string" && cs.snapshotImage.trim()
+        ? cs.snapshotImage.trim()
+        : project.cardImage;
+      const snapshotPaths = snapshotImages.length
+        ? snapshotImages
+        : typeof legacySnapshot === "string" && legacySnapshot.trim()
+          ? [legacySnapshot.trim()]
+          : [];
+      document.getElementById("csSnapshotGallery").innerHTML = snapshotPaths.map((image, imageIndex) => `
+        <img
+          src="${escapeAttr(normalizeImagePath(image))}"
+          alt="${escapeAttr(`${project.title || "Project"} dashboard snapshot ${imageIndex + 1}`)}"
+          onerror="this.style.display='none'"
+        />
+      `).join("");
 
       projectModal.classList.add("open");
     }

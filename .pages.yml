@@ -164,6 +164,12 @@ content:
               - name: snapshotImage
                 label: Dashboard Snapshot Image
                 type: image
+              - name: snapshotImages
+                label: Dashboard Snapshot Images
+                type: image
+                options:
+                  multiple: true
+                  unique: true
               - name: snapshotCaption
                 label: Dashboard Snapshot Caption
                 type: text
