@@ -424,6 +424,18 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 6px; padding: 16px; text-align: center;
     }
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+      gap: 10px;
+    }
+    .project-gallery img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border: 1px solid var(--accent-teal-border);
+      border-radius: 8px;
+    }
     .case-media-placeholder .mono {
       font-size: 0.76rem;
       background: linear-gradient(135deg, var(--accent-teal-soft), rgba(0, 122, 115, 0.28));
@@ -970,6 +982,7 @@
         "id": "novacart",
         "title": "NovaCart: Marketing Analytics",
         "cardImage": "/images/project-novacart.jpg",
+        "gallery": [],
         "cardImageAlt": "NovaCart Marketing Analytics preview",
         "summaryProblem": "Unclear budget allocation across 1,195 e-commerce marketing campaigns and 220,000+ records.",
         "summarySolution": "Cleaned and modeled data in PostgreSQL and built a Power BI dashboard comparing ROAS across spend tiers.",
@@ -991,6 +1004,7 @@
         "id": "taskflow",
         "title": "TaskFlow: Product Analytics",
         "cardImage": "/images/project-taskflow.jpg",
+        "gallery": [],
         "cardImageAlt": "TaskFlow Product Analytics preview",
         "summaryProblem": "High free-trial drop-off across 4,980 users and 43,000+ product events.",
         "summarySolution": "Built SQL funnel & retention queries plus a 5-page Power BI dashboard diagnosing onboarding friction.",
@@ -1012,6 +1026,7 @@
         "id": "automation",
         "title": "Automated Analytics & n8n Workflows",
         "cardImage": "/images/project-warehouse.jpg",
+        "gallery": [],
         "cardImageAlt": "Automated AI Analytics & Warehouse preview",
         "summaryProblem": "Manual reporting, scattered exports, and slow retrieval of operational documentation.",
         "summarySolution": "Orchestrated ingestion, transformation, and automated reporting workflows using SQL, Python, and n8n.",
@@ -1186,6 +1201,18 @@
         projectsGrid.innerHTML = projects.map((project, idx) => {
           const imgSrc = normalizeImagePath(project.cardImage);
           const tagsHtml = (project.tags || []).map((tag) => `<span class="case-tag">${escapeHtml(tag)}</span>`).join("");
+          const galleryImages = Array.isArray(project.gallery)
+            ? project.gallery.filter((image) => typeof image === "string" && image.trim())
+            : [];
+          const galleryHtml = galleryImages.length
+            ? `<div class="project-gallery">${galleryImages.map((image, imageIndex) => `
+                <img
+                  src="${escapeAttr(normalizeImagePath(image.trim()))}"
+                  alt="${escapeAttr(`${project.title || "Project"} gallery image ${imageIndex + 1}`)}"
+                  onerror="this.style.display='none'"
+                />
+              `).join("")}</div>`
+            : "";
           return `
             <article class="case-card">
               <div class="case-media">
@@ -1205,6 +1232,7 @@
                   <strong>Problem:</strong> ${escapeHtml(project.summaryProblem || "")}<br />
                   <strong>Solution:</strong> ${escapeHtml(project.summarySolution || "")}
                 </p>
+                ${galleryHtml}
                 <div class="impact-box">
                   <div class="impact-label">${escapeHtml(project.impactLabel || "Impact KPI")}</div>
                   <div class="impact-value">${escapeHtml(project.impactValue || "")}</div>

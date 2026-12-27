@@ -129,6 +129,12 @@ content:
           - name: cardImage
             label: Card Thumbnail Image
             type: image
+          - name: gallery
+            label: Project Gallery
+            type: image
+            options:
+              multiple: true
+              unique: true
           - name: cardImageAlt
             label: Card Thumbnail Alt
             type: string

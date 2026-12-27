@@ -55,6 +55,7 @@
     {
       "title": "Sales Performance Analysis",
       "cardImage": "/images/product report.png",
+      "gallery": [],
       "cardImageAlt": "Sales Performance Analysis",
       "summaryProblem": "Sales were growing, but it was unclear what drives profit and where the business should focus.",
       "summarySolution": "Organized sales data and built a 3-page interactive dashboard to track sales, products, and customers.",
@@ -82,6 +83,7 @@
       "id": "taskflow",
       "title": "Funnel Analysis, Cohort Analysis, and Retention",
       "cardImage": "/images/2. Churn analysis.png",
+      "gallery": [],
       "cardImageAlt": "TaskFlow Product Analytics preview",
       "summaryProblem": "Most free-trial users never become paying customers, and it was unclear where they drop off or what makes them pay.",
       "summarySolution": "Analyzed the signup journey, user activity, and retention through a 5-page interactive dashboard.",
