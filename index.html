@@ -613,6 +613,45 @@
       border: 1px solid var(--accent-teal-border);
       background-color: var(--bg-canvas);
     }
+    .snapshot-image-button {
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+    }
+    .snapshot-image-button img {
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .snapshot-image-button:hover img,
+    .snapshot-image-button:focus-visible img {
+      border-color: #6EE7DF;
+      transform: scale(1.02);
+    }
+    .image-lightbox {
+      position: fixed; inset: 0; z-index: 300;
+      display: none; align-items: center; justify-content: center;
+      padding: 64px 24px 24px;
+      background: rgba(0, 0, 0, 0.92);
+    }
+    .image-lightbox.open { display: flex; }
+    .image-lightbox img {
+      max-width: 100%; max-height: 100%;
+      object-fit: contain;
+    }
+    .image-lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      width: 44px; height: 44px;
+      border: 1px solid #E74C3C; border-radius: 8px;
+      background: rgba(192, 57, 43, 0.2);
+      color: #FF6B5B;
+      font-size: 1.8rem; font-weight: 700; line-height: 1;
+      cursor: pointer;
+    }
+    .image-lightbox-close:hover,
+    .image-lightbox-close:focus-visible {
+      background: #C0392B;
+      color: #FFFFFF;
+    }
 
     /* 7. Footer */
     .site-footer {
@@ -884,6 +923,11 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="image-lightbox-close" id="closeImageLightbox" aria-label="Close image preview">&times;</button>
+    <img id="lightboxImage" alt="" />
   </div>
 
   <!-- Read-Only Resume Preview Modal (kept for optional JS/accessibility compatibility) -->
@@ -1331,15 +1375,46 @@
           ? [legacySnapshot.trim()]
           : [];
       document.getElementById("csSnapshotGallery").innerHTML = snapshotPaths.map((image, imageIndex) => `
-        <img
-          src="${escapeAttr(normalizeImagePath(image))}"
-          alt="${escapeAttr(`${project.title || "Project"} dashboard snapshot ${imageIndex + 1}`)}"
-          onerror="this.style.display='none'"
-        />
+        <button type="button" class="snapshot-image-button" aria-label="Open ${escapeAttr(`${project.title || "Project"} dashboard snapshot ${imageIndex + 1}`)}">
+          <img
+            src="${escapeAttr(normalizeImagePath(image))}"
+            alt="${escapeAttr(`${project.title || "Project"} dashboard snapshot ${imageIndex + 1}`)}"
+            onerror="this.closest('button').style.display='none'"
+          />
+        </button>
       `).join("");
 
       projectModal.classList.add("open");
     }
+
+    const imageLightbox = document.getElementById("imageLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeImageLightbox = document.getElementById("closeImageLightbox");
+    let lightboxOpener = null;
+
+    function closeImagePreview() {
+      imageLightbox.classList.remove("open");
+      lightboxImage.removeAttribute("src");
+      if (lightboxOpener && lightboxOpener.isConnected) lightboxOpener.focus();
+      lightboxOpener = null;
+    }
+
+    document.getElementById("csSnapshotGallery").addEventListener("click", (e) => {
+      const imageButton = e.target.closest(".snapshot-image-button");
+      if (!imageButton) return;
+      const image = imageButton.querySelector("img");
+      if (!image || !image.src) return;
+      lightboxOpener = imageButton;
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      imageLightbox.classList.add("open");
+      closeImageLightbox.focus();
+    });
+
+    closeImageLightbox.addEventListener("click", closeImagePreview);
+    imageLightbox.addEventListener("click", (e) => {
+      if (e.target === imageLightbox) closeImagePreview();
+    });
 
     document.getElementById("closeProjectModal").addEventListener("click", () => projectModal.classList.remove("open"));
     projectModal.addEventListener("click", (e) => {
@@ -1355,8 +1430,12 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        projectModal.classList.remove("open");
-        resumeModal.classList.remove("open");
+        if (imageLightbox.classList.contains("open")) {
+          closeImagePreview();
+        } else {
+          projectModal.classList.remove("open");
+          resumeModal.classList.remove("open");
+        }
       }
     });
 
