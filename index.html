@@ -1024,7 +1024,7 @@
       "eyebrow": "Selected Work",
       "title": "Featured Projects",
       "subtitle": "End-to-end analytics engineering and automation systems designed for accuracy, speed, and measurable business ROI.",
-      "ctaLabel": "View Portfolio"
+      "ctaLabel": "Show Project"
     },
     "projects": [
       {
@@ -1245,7 +1245,7 @@
 
       const projects = Array.isArray(data.projects) ? data.projects : [];
       const projectsGrid = document.getElementById("projectsGrid");
-      const ctaLabel = (data.projectsSection && data.projectsSection.ctaLabel) || "View Portfolio";
+      const ctaLabel = (data.projectsSection && data.projectsSection.ctaLabel) || "Show Project";
 
       if (!projects.length) {
         projectsGrid.innerHTML = `<p class="mono" style="opacity:0.8;">No projects found in content.json${fetchFailed ? " (fallback active)" : ""}.</p>`;
