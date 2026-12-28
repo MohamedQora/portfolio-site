@@ -79,17 +79,6 @@
       overflow-x: hidden;
       position: relative;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: url("images/color-dot-field.svg") center / cover no-repeat;
-      opacity: .12;
-      mix-blend-mode: multiply;
-    }
-    [data-theme="dark"] body::before { opacity: .1; mix-blend-mode: screen; }
     :focus-visible { outline: none; box-shadow: var(--focus-ring); }
     .theme-toggle { padding: 9px 13px; font-size: .82rem; font-family: var(--font-body); }
     .theme-toggle::before { content: "☾"; font-size: 1rem; }
@@ -138,6 +127,18 @@
       overflow: hidden;
       z-index: 0;
     }
+    .deco-layer::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 8%;
+      inset-inline-end: 5%;
+      width: clamp(100px, 14vw, 170px);
+      aspect-ratio: 4 / 3;
+      background: url("images/color-dot-accents.svg") center / contain no-repeat;
+      opacity: .62;
+      pointer-events: none;
+    }
+    [data-theme="dark"] .deco-layer::after { opacity: .5; }
 
     .shape { position: absolute; opacity: 0.48; }
     .shape-circle { border-radius: 50%; }
