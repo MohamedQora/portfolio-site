@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohamed Qora — Data Analyst &amp; Analytics Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
        DESIGN SYSTEM & CSS VARIABLES
@@ -11,32 +14,26 @@
                 Teal (#2AA6A0)      | Brick Red (#B84C3E)
        ========================================================================== */
     :root {
-      --bg-canvas: #14213D;
-      --bg-surface: #14213D;
-      --bg-surface-elevated: #14213D;
-      --text-primary: #F4F0E4;
-      --text-secondary: #F4F0E4;
-      --text-muted: rgba(244, 240, 228, 0.86);
-
-      --accent-teal: #2AA6A0;
-      --accent-teal-hover: #258587;
-      --accent-teal-soft: rgba(42, 166, 160, 0.24);
-      --accent-teal-border: rgba(42, 166, 160, 0.62);
-
-      --accent-brick: #B84C3E;
-      --accent-brick-hover: #8F413E;
-      --accent-brick-hover-dark: #6E393E;
-
-      --border-subtle: rgba(244, 240, 228, 0.14);
-      --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-      --container-max: 1140px;
-      --radius-card: 12px;
-      --radius-btn: 8px;
-      --section-pad: 96px;
-      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+      --color-navy: #14213D; --color-teal: #2AA6A0; --color-brick: #B84C3E; --color-cream: #F4F0E4;
+      --bg-canvas: #F4F0E4; --bg-surface: #FAF8F2; --bg-surface-elevated: #FFFFFF; --bg-subtle: #ECE7D8;
+      --text-primary: #14213D; --text-secondary: #3A475E; --text-muted: #5E6C84;
+      --accent-teal: #2AA6A0; --accent-teal-hover: #218C87; --accent-teal-soft: rgba(42,166,160,.12); --accent-teal-border: rgba(20,110,106,.38);
+      --accent-brick: #B84C3E; --accent-brick-hover: #9C3D31; --accent-brick-hover-dark: #84352C;
+      --border-subtle: #D8D1C1; --border-strong: #B8B0A0;
+      --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --container-max: 1200px; --radius-card: 12px; --radius-btn: 8px; --section-pad: 96px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1); --surface-tint: rgba(250,248,242,.86); --texture-opacity: .055;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #0E1626; --bg-surface: #14213D; --bg-surface-elevated: #1B2B4E; --bg-subtle: #111C33;
+      --text-primary: #F4F0E4; --text-secondary: #CBD5E1; --text-muted: #8E9CB2;
+      --accent-teal: #38BDB7; --accent-teal-hover: #52CEC8; --accent-teal-soft: rgba(56,189,183,.16); --accent-teal-border: rgba(56,189,183,.48);
+      --accent-brick: #D46A5C; --accent-brick-hover: #E07E71; --accent-brick-hover-dark: #B84C3E;
+      --border-subtle: #243452; --border-strong: #56709F; --surface-tint: rgba(14,22,38,.86); --texture-opacity: .09;
     }
 
     *, *::before, *::after {
@@ -58,16 +55,12 @@
     body {
       background-color: var(--bg-canvas);
       background-image:
-        linear-gradient(to right, rgba(244, 240, 228, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(244, 240, 228, 0.045) 1px, transparent 1px),
         radial-gradient(ellipse 900px 620px at 8% 4%, rgba(42, 166, 160, 0.36) 0%, transparent 62%),
         radial-gradient(ellipse 780px 560px at 92% 14%, rgba(184, 76, 62, 0.32) 0%, transparent 60%),
         radial-gradient(circle at 50% 34%, rgba(42, 166, 160, 0.16) 0%, transparent 48%),
         radial-gradient(ellipse 840px 620px at 16% 62%, rgba(42, 166, 160, 0.24) 0%, transparent 62%),
         radial-gradient(ellipse 920px 640px at 86% 84%, rgba(42, 166, 160, 0.32) 0%, transparent 62%);
       background-size:
-        56px 56px,
-        56px 56px,
         100% 100%,
         100% 100%,
         100% 100%,
@@ -77,6 +70,21 @@
       overflow-x: hidden;
       position: relative;
     }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: url("images/Cinematic%20Navy%20Suit%20Headshot.png") center 28% / cover no-repeat;
+      opacity: var(--texture-opacity); mix-blend-mode: multiply;
+    }
+    [data-theme="dark"] body::before { mix-blend-mode: screen; }
+    :focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 3px; }
+    .theme-toggle { padding: 9px 13px; font-size: .82rem; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-btn); cursor: pointer; font-family: var(--font-body); font-weight: 600; }
+    .theme-toggle::before { content: "☾"; font-size: 1rem; }
+    [data-theme="dark"] .theme-toggle::before { content: "☀"; }
+    .site-header { background-color: var(--surface-tint); }
+    .cap-card, .case-card, .resume-toolbar, .footer-cta-card, .project-section-block { background: var(--bg-surface); }
+    .tech-strip, .site-footer, .services-section { background: var(--bg-subtle); }
+    .btn-primary, .case-link { color: #fff; }
+    [data-theme="dark"] .btn-primary, [data-theme="dark"] .case-link { color: var(--text-inverse, #0E1626); }
 
     main, header, footer {
       position: relative;
@@ -348,12 +356,9 @@
     /* 3. Services */
     .services-section {
       background:
-        linear-gradient(to right, rgba(244, 240, 228, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(244, 240, 228, 0.03) 1px, transparent 1px),
         radial-gradient(ellipse 700px 420px at 15% 20%, rgba(42, 166, 160, 0.22), transparent 65%),
         radial-gradient(ellipse 640px 400px at 88% 85%, rgba(42, 166, 160, 0.18), transparent 65%),
         linear-gradient(180deg, rgba(20, 33, 61, 0.68), rgba(20, 33, 61, 0.92));
-      background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%, 100% 100%;
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -668,6 +673,16 @@
       gap: 12px; font-size: 0.85rem; padding-top: 24px; border-top: 1px solid var(--border-subtle);
     }
 
+    /* Keep the editorial palette legible across the portfolio's large surfaces. */
+    .site-header { background-color: var(--surface-tint); }
+    .services-section { background: var(--bg-subtle); }
+    .cap-card, .case-card { background: var(--bg-surface); }
+    .tech-strip { background: var(--bg-subtle); }
+    .resume-toolbar, .footer-cta-card { background: var(--bg-surface); }
+    .site-footer { background: var(--bg-subtle); }
+    .project-section-block { background: var(--bg-subtle); }
+    .section-subtitle { color: var(--text-secondary); }
+
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: 1fr; }
       .hero-visual { order: -1; }
@@ -705,6 +720,8 @@
       </ul>
 
       <a href="#contact" class="btn btn-primary nav-cta" id="navCta">Work With Me</a>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
 
       <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
         Menu
@@ -1139,6 +1156,23 @@
     // Mobile navigation toggle
     const mobileToggle = document.getElementById("mobileToggle");
     const navLinks = document.getElementById("navLinks");
+
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+    function updateThemeControl() {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+      themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+    }
+    updateThemeControl();
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem("portfolio-theme", nextTheme);
+      updateThemeControl();
+    });
 
     mobileToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
