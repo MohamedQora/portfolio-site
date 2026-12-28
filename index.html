@@ -138,6 +138,15 @@
       opacity: .62;
       pointer-events: none;
     }
+    .hero .deco-layer::after,
+    .projects-section .deco-layer::after {
+      inset-inline-start: 5%;
+      inset-inline-end: auto;
+    }
+    .hero .deco-layer::after { inset-block-start: 14%; }
+    .services-section .deco-layer::after { inset-inline-end: 5%; }
+    .projects-section .deco-layer::after { inset-block-start: 10%; }
+    #resume .deco-layer::after { inset-inline-end: 5%; }
     [data-theme="dark"] .deco-layer::after { opacity: .5; }
 
     .shape { position: absolute; opacity: 0.48; }
