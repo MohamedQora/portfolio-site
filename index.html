@@ -31,10 +31,14 @@
       --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --chart-1: #14213D; --backdrop: rgba(0, 0, 0, 0.4);
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+      --container-read: 720px;
       --container-max: 1200px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-pill: 9999px;
       --radius-card: var(--radius-lg); --radius-btn: var(--radius-md); --section-pad: 96px;
       --shadow-overlay: 0 12px 32px -8px rgba(20,33,61,.16);
-      --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-primary);
+      --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-text);
       --overlay-bg: rgba(20,33,61,.58); --surface-tint: rgba(244,240,228,.88);
       --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -52,8 +56,9 @@
       --status-danger: #E8897C; --status-danger-bg: rgba(232,137,124,.16);
       --accent-teal: #38BDB7; --accent-teal-hover: #52CEC8; --accent-teal-soft: rgba(56,189,183,.16); --accent-teal-border: rgba(56,189,183,.48);
       --accent-brick: #D46A5C; --accent-brick-hover: #E07E71; --accent-brick-hover-dark: #B84C3E;
+      --chart-1: #8FA8D6; --backdrop: rgba(0, 0, 0, 0.6);
       --shadow-overlay: 0 16px 40px -10px rgba(0,0,0,.55);
-      --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-primary);
+      --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-text);
       --overlay-bg: rgba(0,0,0,.72); --surface-tint: rgba(14,22,38,.88);
     }
 
@@ -69,7 +74,7 @@
       color: var(--text-primary);
       font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -80,7 +85,7 @@
       position: relative;
     }
     :focus-visible { outline: none; box-shadow: var(--focus-ring); }
-    .theme-toggle { padding: 9px 13px; font-size: .82rem; font-family: var(--font-body); }
+    .theme-toggle { padding: 0 13px; font-size: .82rem; font-family: var(--font-body); }
     .theme-toggle::before { content: "☾"; font-size: 1rem; }
     [data-theme="dark"] .theme-toggle::before { content: "☀"; }
     .site-header { background-color: var(--surface-tint); }
@@ -194,34 +199,38 @@
       justify-content: center;
       gap: 8px;
       font-family: var(--font-heading);
-      font-size: 0.94rem;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      line-height: 1;
       font-weight: 600;
-      padding: 12px 22px;
-      border-radius: var(--radius-btn);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+      transition: background-color 150ms ease, border-color 150ms ease, transform 80ms ease, opacity 150ms ease;
       white-space: nowrap;
     }
-    .btn:active { transform: translateY(0); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary {
-      background: var(--color-brick); color: var(--color-cream); border-color: var(--color-brick);
+      background-color: var(--text-primary);
+      color: var(--bg-page);
     }
-    .btn-primary:hover {
-      background: var(--accent-alert-hover); border-color: var(--accent-alert-hover); opacity: .96;
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
     }
     .btn-secondary {
       background: transparent;
       color: var(--text-primary);
       border-color: var(--border-strong);
     }
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--bg-subtle);
     }
     .btn-ghost { background: transparent; color: var(--accent-text); }
-    .btn-ghost:hover { background: var(--accent-teal-soft); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(42, 166, 160, 0.12); }
     .btn-alert { background: var(--accent-alert); color: var(--on-alert); }
-    .btn-alert:hover { background: var(--accent-alert-hover); }
+    .btn-alert:hover:not(:disabled) { background: var(--accent-alert-hover); }
 
     /* 1. Sticky Navigation */
     .site-header {
@@ -271,7 +280,7 @@
       transition: width var(--transition);
     }
     .nav-links a:hover::after { width: 100%; }
-    .nav-cta { padding: 9px 18px; font-size: 0.88rem; }
+    .nav-cta { padding: 0 18px; font-size: 0.88rem; }
     .mobile-toggle {
       display: none;
       background: transparent;
@@ -479,16 +488,10 @@
     }
     .case-link {
       display: inline-flex; align-items: center; gap: 6px;
-      font-family: var(--font-heading); font-size: 0.9rem; font-weight: 600;
-      margin-top: 6px; padding: 9px 14px;
-      background: var(--color-brick);
-      border: 1px solid var(--color-brick);
-      border-radius: var(--radius-md); align-self: flex-start; cursor: pointer;
-      color: var(--color-cream);
-      transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      margin-top: 6px; align-self: flex-start;
     }
-    .case-link:hover {
-      background: var(--accent-alert-hover); border-color: var(--accent-alert-hover); opacity: .96;
+    @media (max-width: 767px), (pointer: coarse) {
+      .btn { min-height: 44px; }
     }
 
     /* 5. Tech Stack / Skills Strip */
@@ -610,7 +613,7 @@
     }
     .project-read-text {
       font-size: 0.95rem;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--text-primary);
     }
     .snapshot-gallery {
@@ -1341,7 +1344,7 @@
                   <div class="impact-value">${escapeHtml(project.impactValue || "")}</div>
                 </div>
                 <div class="case-tags">${tagsHtml}</div>
-                <button type="button" class="case-link" data-project-index="${idx}">${escapeHtml(ctaLabel)} &rarr;</button>
+                <button type="button" class="btn btn-alert case-link" data-project-index="${idx}">${escapeHtml(ctaLabel)} &rarr;</button>
               </div>
             </article>
           `;
