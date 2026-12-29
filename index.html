@@ -515,16 +515,10 @@
       background: var(--bg-subtle);
       color: var(--text-primary);
       border: 1px solid var(--border-subtle);
-      padding: 6px 12px; border-radius: 6px;
+      padding: 6px 12px; border-radius: var(--radius-pill);
       transition: background-color var(--transition), border-color var(--transition);
     }
     .tech-badge:hover { background-color: var(--accent-teal-soft); border-color: var(--accent-teal); color: var(--accent-text); }
-    .tech-badge.bubble-accent {
-      background: var(--accent-teal-soft);
-      color: var(--accent-text);
-      border-color: var(--accent-teal-border);
-      border-radius: 999px;
-    }
 
     /* 6. Resume Section */
     .resume-toolbar {
@@ -1137,16 +1131,16 @@
     "skills": {
       "label": "Skills & Stack",
       "items": [
-        { "name": "SQL", "accent": false },
-        { "name": "Power BI", "accent": false },
-        { "name": "Excel", "accent": false },
-        { "name": "Python", "accent": false },
-        { "name": "n8n", "accent": true },
-        { "name": "Data Ingestion", "accent": false },
-        { "name": "Data Cleaning", "accent": false },
-        { "name": "Data Transformation", "accent": false },
-        { "name": "Data Visualization", "accent": false },
-        { "name": "Automation", "accent": true }
+        { "name": "SQL" },
+        { "name": "Power BI" },
+        { "name": "Excel" },
+        { "name": "Python" },
+        { "name": "n8n" },
+        { "name": "Data Ingestion" },
+        { "name": "Data Cleaning" },
+        { "name": "Data Transformation" },
+        { "name": "Data Visualization" },
+        { "name": "Automation" }
       ]
     },
     "resume": {
@@ -1360,8 +1354,7 @@
         const badges = document.getElementById("skillsBadges");
         badges.innerHTML = (data.skills.items || []).map((skill) => {
           const name = typeof skill === "string" ? skill : skill.name;
-          const accent = typeof skill === "object" && skill.accent ? " bubble-accent" : "";
-          return `<span class="tech-badge${accent}">${escapeHtml(name || "")}</span>`;
+          return `<span class="tech-badge">${escapeHtml(name || "")}</span>`;
         }).join("");
       }
 

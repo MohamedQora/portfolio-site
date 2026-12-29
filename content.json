@@ -120,46 +120,16 @@
   "skills": {
     "label": "Skills & Stack",
     "items": [
-      {
-        "name": "SQL",
-        "accent": false
-      },
-      {
-        "name": "Power BI",
-        "accent": false
-      },
-      {
-        "name": "Excel",
-        "accent": false
-      },
-      {
-        "name": "Python",
-        "accent": false
-      },
-      {
-        "name": "n8n",
-        "accent": true
-      },
-      {
-        "name": "Data Ingestion",
-        "accent": false
-      },
-      {
-        "name": "Data Cleaning",
-        "accent": false
-      },
-      {
-        "name": "Data Transformation",
-        "accent": false
-      },
-      {
-        "name": "Data Visualization",
-        "accent": false
-      },
-      {
-        "name": "Automation",
-        "accent": true
-      }
+      { "name": "SQL" },
+      { "name": "Power BI" },
+      { "name": "Excel" },
+      { "name": "Python" },
+      { "name": "n8n" },
+      { "name": "Data Ingestion" },
+      { "name": "Data Cleaning" },
+      { "name": "Data Transformation" },
+      { "name": "Data Visualization" },
+      { "name": "Automation" }
     ]
   },
   "resume": {
