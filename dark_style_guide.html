@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Core — Dark Mode Styleguide (Mohamed Qora)</title>
+
+  <script>
+    const THEME_KEY = 'ec-theme-dark';
+    const isDark = () => document.documentElement.dataset.theme === 'dark';
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem(THEME_KEY); } catch {}
+      const d = 'dark';
+      document.documentElement.dataset.theme = t || (d === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : d);
+    })();
+  </script>
+
+  <!-- Google Fonts: Manrope (EN), Readex Pro (AR), JetBrains Mono (Mono & Tabular Numerals) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS — EDITORIAL CORE
+       ========================================================================== */
+    :root {
+      /* Brand Core */
+      --color-navy: #14213D;
+      --color-teal: #2AA6A0;
+      --color-brick: #B84C3E;
+      --color-cream: #F4F0E4;
+      color-scheme: light;
+      --chart-1: #14213D;
+      --backdrop: rgba(0, 0, 0, 0.4);
+
+      /* Light Mode Surfaces & Text */
+      --bg-page: #F4F0E4;
+      --bg-surface: #FAF8F2;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #ECE7D8;
+      --border-subtle: #D8D1C1;
+      --border-strong: #B8B0A0;
+
+      --text-primary: #14213D;
+      --text-secondary: #3A475E;
+      --text-muted: #5E6C84;
+      --text-inverse: #F4F0E4;
+
+      /* Accents & Status */
+      --accent-primary: #2AA6A0;
+      --accent-primary-hover: #218C87;
+      --accent-primary-soft: rgba(42, 166, 160, 0.12);
+      --accent-alert: #B84C3E;
+      --accent-alert-hover: #9C3D31;
+
+      --status-success: #17705A;
+      --status-success-bg: rgba(23, 112, 90, 0.12);
+      --status-warning: #855715;
+      --status-warning-bg: rgba(133, 87, 21, 0.14);
+      --status-danger: #A33F32;
+      --status-danger-bg: rgba(163, 63, 50, 0.12);
+      --accent-text: #146E6A;
+      --on-alert: #FFFFFF;
+
+      /* Typography */
+      --font-en: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: 'Readex Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Spacing & Layout */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --container-max: 1200px;
+      --container-read: 720px;
+
+      /* Radius & Elevation */
+      --radius-sm: 16px;
+      --radius-md: 24px;
+      --radius-lg: 40px;
+      --radius-pill: 9999px;
+      --radius-card: 56px;
+      --radius-btn: var(--radius-pill);
+      --shadow-overlay: 0 12px 32px -8px rgba(20, 33, 61, 0.16);
+      --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-text);
+    }
+
+    /* Dark theme */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --chart-1: #8FA8D6;
+      --backdrop: rgba(0, 0, 0, 0.6);
+      --bg-page: #0E1626;
+      --bg-surface: #14213D;
+      --bg-elevated: #1B2B4E;
+      --bg-subtle: #111C33;
+      --border-subtle: #243452;
+      --border-strong: #56709F;
+
+      --text-primary: #F4F0E4;
+      --text-secondary: #CBD5E1;
+      --text-muted: #8E9CB2;
+      --text-inverse: #0E1626;
+
+      /* Accents & Status */
+      --accent-primary: #38BDB7;
+      --accent-primary-hover: #52CEC8;
+      --accent-primary-soft: rgba(56, 189, 183, 0.16);
+      --accent-alert: #D46A5C;
+      --accent-alert-hover: #E07E71;
+
+      --status-success: #34B395;
+      --status-success-bg: rgba(52, 179, 149, 0.16);
+      --status-warning: #E0A64B;
+      --status-warning-bg: rgba(224, 166, 75, 0.16);
+      --status-danger: #E8897C;
+      --status-danger-bg: rgba(232, 137, 124, 0.16);
+      --accent-text: #38BDB7;
+      --on-alert: #0E1626;
+      --shadow-overlay: 0 16px 40px -10px rgba(0, 0, 0, 0.55);
+    }
+    :root[data-theme="dark"] .ec-logo { border: 1px solid var(--border-strong); }
+
+    /* Base & Font Switching */
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-en);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: var(--font-ar);
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Focus Rings */
+    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Hairline Surfaces */
+    .ds-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+    }
+
+    .ds-border {
+      border-color: var(--border-subtle);
+    }
+
+    .rounded-token-md {
+      border-radius: var(--radius-md);
+    }
+
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-badge {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .skill-badge:hover {
+      background-color: var(--accent-primary-soft);
+      border-color: var(--accent-primary);
+      color: var(--accent-text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 80ms ease, opacity 150ms ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+    }
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--accent-text);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: rgba(42, 166, 160, 0.12);
+    }
+
+    .btn-alert {
+      background-color: var(--accent-alert);
+      color: var(--on-alert);
+    }
+    .btn-alert:hover:not(:disabled) {
+      background-color: var(--accent-alert-hover);
+    }
+
+    /* Form Controls */
+    .ds-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--text-muted);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: border-color 150ms ease;
+    }
+    .ds-input::placeholder {
+      color: var(--text-muted);
+    }
+    .ds-input:focus {
+      outline: none;
+      border-color: var(--accent-text);
+      box-shadow: var(--focus-ring);
+    }
+    .ds-input.is-error {
+      border-color: var(--status-danger);
+    }
+    .ds-input.is-error:focus {
+      box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--status-danger);
+    }
+
+    /* 12-Column Visual Grid Overlay */
+    .grid-demo-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .grid-demo-12 {
+        gap: 24px;
+      }
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      inset-inline-end: 24px;
+      z-index: 60;
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-overlay);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Export Drawer */
+    html[dir="rtl"] #export-drawer.translate-x-full {
+      transform: translateX(-100%);
+    }
+    #export-drawer {
+      box-shadow: var(--shadow-overlay);
+    }
+    /* Touch targets */
+    @media (max-width: 767px), (pointer: coarse) {
+      .btn { min-height: 44px; }
+      #sort-name, #sort-tokens { min-height: 44px; }
+    }
+
+    /* Loading */
+    .btn.is-loading { pointer-events: none; opacity: 0.75; }
+    .btn.is-loading::before {
+      content: ''; width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid currentColor; border-top-color: transparent;
+      animation: ec-spin 0.8s linear infinite;
+    }
+    @keyframes ec-spin { to { transform: rotate(360deg); } }
+    .skeleton { height: 12px; border-radius: var(--radius-sm); background: var(--bg-subtle); }
+    #export-backdrop { background: var(--backdrop); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========================================================================
+       STICKY TOPBAR — CONTROLS (THEME, DIR, EXPORT)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 border-b ds-border backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent);">
+    <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="ec-logo inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold font-mono-num" style="background-color: var(--color-navy); color: var(--color-cream);">
+          EC
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold tracking-tight" data-i18n="brandTitle">Editorial Core</span>
+            <span class="rounded-full px-2 py-0.5 text-[11px] font-mono-num font-medium" style="background-color: var(--bg-subtle); color: var(--text-secondary);">v1.0</span>
+          </div>
+          <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="brandSub">Mohamed Qora · Living Styleguide</p>
+        </div>
+      </div>
+
+      <!-- Quick Section Links (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold" style="color: var(--text-secondary);" aria-label="Styleguide sections">
+        <a href="#colors" class="hover:opacity-80" data-i18n="navColors">Colors</a>
+        <a href="#typography" class="hover:opacity-80" data-i18n="navType">Typography</a>
+        <a href="#spacing" class="hover:opacity-80" data-i18n="navSpacing">Spacing & Grid</a>
+        <a href="#components" class="hover:opacity-80" data-i18n="navComponents">Components</a>
+        <a href="#analytics" class="hover:opacity-80" data-i18n="navData">Data Patterns</a>
+      </nav>
+
+      <!-- Interactive Toggles -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggle-menu" type="button" class="btn btn-secondary text-xs h-9 px-3 lg:hidden" aria-expanded="false" aria-controls="mobile-nav" data-i18n="menuBtn">Menu</button>
+        <button id="toggle-theme" type="button" class="btn btn-secondary text-xs h-9 px-3">Dark</button>
+        <button id="toggle-dir" type="button" class="btn btn-secondary text-xs h-9 px-3 font-mono-num" aria-label="Toggle text direction">
+          LTR / RTL
+        </button>
+
+        <button id="open-export" type="button" class="btn btn-primary text-xs h-9 px-3" data-i18n="exportBtn">
+          Export Tokens
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="hidden lg:hidden flex-col border-t ds-border px-4" aria-label="Sections">
+      <a href="#colors" class="py-3 text-sm font-semibold" data-i18n="navColors">Colors</a>
+      <a href="#typography" class="py-3 text-sm font-semibold" data-i18n="navType">Typography</a>
+      <a href="#spacing" class="py-3 text-sm font-semibold" data-i18n="navSpacing">Spacing &amp; Grid</a>
+      <a href="#components" class="py-3 text-sm font-semibold" data-i18n="navComponents">Components</a>
+      <a href="#analytics" class="py-3 text-sm font-semibold" data-i18n="navData">Data Patterns</a>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       HERO / SYSTEM OVERVIEW
+       ======================================================================== -->
+  <main class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14 space-y-16">
+    <section class="ds-surface p-6 sm:p-10">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-[720px] space-y-3">
+          <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style="background-color: var(--status-success-bg); color: var(--status-success);">
+            <span class="h-2 w-2 rounded-full" style="background-color: var(--status-success);"></span>
+            <span data-i18n="heroBadge">Hairline System · WCAG AA Minded</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]" data-i18n="heroTitle">
+            Editorial Core Design System
+          </h1>
+          <p class="text-base sm:text-lg leading-[1.6]" style="color: var(--text-secondary);" data-i18n="heroDesc">
+            A calm, high-clarity personal system built around Deep Navy, Warm Cream, Teal, and Brick Red — engineered for long-form reading, structured UI, and bilingual RTL/LTR parity.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span class="rounded-token-md px-2.5 py-1.5 text-xs font-mono-num border ds-border" style="background-color: var(--bg-elevated);">#14213D</span>
+          <span class="rounded-token-md px-2.5 py-1.5 text-xs font-mono-num border ds-border" style="background-color: var(--bg-elevated);">#F4F0E4</span>
+          <span class="rounded-token-md px-2.5 py-1.5 text-xs font-mono-num border ds-border" style="background-color: var(--bg-elevated);">#2AA6A0</span>
+          <span class="rounded-token-md px-2.5 py-1.5 text-xs font-mono-num border ds-border" style="background-color: var(--bg-elevated);">#B84C3E</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         1. COLOR TOKENS & SWATCHES
+         ====================================================================== -->
+    <section id="colors" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b ds-border pb-4">
+        <div>
+          <p class="text-xs font-mono-num uppercase tracking-wider" style="color: var(--accent-text);">01 / TOKENS</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="secColors">Color Tokens & Swatches</h2>
+        </div>
+        <p class="text-xs" style="color: var(--text-muted);" data-i18n="copyHint">Click any swatch to copy its HEX code</p>
+      </div>
+
+      <div id="swatch-groups" class="space-y-8"></div>
+    </section>
+
+    <!-- ======================================================================
+         2. TYPOGRAPHY SCALE
+         ====================================================================== -->
+    <section id="typography" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b ds-border pb-4">
+        <div>
+          <p class="text-xs font-mono-num uppercase tracking-wider" style="color: var(--accent-text);">02 / TYPOGRAPHY</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="secType">Typography Scale & Measure</h2>
+        </div>
+        <p class="text-xs font-mono-num" style="color: var(--text-muted);">Manrope · Readex Pro · JetBrains Mono</p>
+      </div>
+
+      <div class="ds-surface divide-y ds-border overflow-hidden">
+        <!-- Scale rows populated/styled cleanly -->
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+          <span class="text-xs font-mono-num shrink-0 w-36" style="color: var(--text-muted);">Display · 48px / 1.15</span>
+          <div class="text-[36px] sm:text-[48px] font-extrabold leading-[1.15] tracking-tight" data-i18n="sampleDisplay">Clarity Over Noise</div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+          <span class="text-xs font-mono-num shrink-0 w-36" style="color: var(--text-muted);">H1 · 39px / 1.2</span>
+          <div class="text-[30px] sm:text-[39px] font-bold leading-[1.2] tracking-tight" data-i18n="sampleH1">System Architecture</div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+          <span class="text-xs font-mono-num shrink-0 w-36" style="color: var(--text-muted);">H2 · 31px / 1.25</span>
+          <div class="text-[24px] sm:text-[31px] font-bold leading-[1.25]" data-i18n="sampleH2">Foundations & Tokens</div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+          <span class="text-xs font-mono-num shrink-0 w-36" style="color: var(--text-muted);">H3 · 25px / 1.3</span>
+          <div class="text-[20px] sm:text-[25px] font-semibold leading-[1.3]" data-i18n="sampleH3">Component Anatomy</div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+          <span class="text-xs font-mono-num shrink-0 w-36" style="color: var(--text-muted);">H4 · 20px / 1.35</span>
+          <div class="text-[18px] sm:text-[20px] font-semibold leading-[1.35]" data-i18n="sampleH4">Section Subheading</div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+          <span class="text-xs font-mono-num shrink-0 w-36" style="color: var(--text-muted);">Body · 16px / 1.6</span>
+          <p class="text-[16px] leading-[1.6] max-w-[680px]" style="color: var(--text-secondary);" data-i18n="sampleBody">
+            Long-form paragraphs stay capped at a 680px measure (~65–75 characters) so eye tracking stays effortless across essays, case studies, and documentation.
+          </p>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+          <span class="text-xs font-mono-num shrink-0 w-36" style="color: var(--text-muted);">Small · 14px / 1.5</span>
+          <p class="text-[14px] leading-[1.5]" style="color: var(--text-secondary);" data-i18n="sampleSmall">Secondary labels, helper text, and table metadata.</p>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+          <span class="text-xs font-mono-num shrink-0 w-36" style="color: var(--text-muted);">Caption · 12px / 1.4</span>
+          <span class="text-[12px] font-mono-num uppercase tracking-wider" style="color: var(--text-muted);">TABULAR 1,284,500.80 · USD · EGP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SPACING, GRID & RADIUS
+         ====================================================================== -->
+    <section id="spacing" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b ds-border pb-4">
+        <div>
+          <p class="text-xs font-mono-num uppercase tracking-wider" style="color: var(--accent-text);">03 / SPATIAL</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="secSpacing">Spacing, Grid & Radius</h2>
+        </div>
+        <p class="text-xs font-mono-num" style="color: var(--text-muted);">4px Base · 12-Col Grid · 1200px Max</p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Spacing Scale -->
+        <div class="ds-surface p-6 space-y-4">
+          <h3 class="text-base font-bold" data-i18n="spacingScaleTitle">4px / 8px Spacing Scale</h3>
+          <div id="spacing-bars" class="space-y-3"></div>
+        </div>
+
+        <!-- Radius & Focus Ring Demo -->
+        <div class="ds-surface p-6 space-y-6">
+          <div>
+            <h3 class="text-base font-bold mb-3" data-i18n="radiusTitle">Border Radius Tokens</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div class="border ds-border p-4 text-center" style="border-radius: var(--radius-sm); background-color: var(--bg-elevated);">
+                <div class="text-xs font-mono-num font-semibold">sm · 16px</div>
+              </div>
+              <div class="border ds-border p-4 text-center" style="border-radius: var(--radius-md); background-color: var(--bg-elevated);">
+                <div class="text-xs font-mono-num font-semibold">md · 24px</div>
+              </div>
+              <div class="border ds-border p-4 text-center" style="border-radius: var(--radius-lg); background-color: var(--bg-elevated);">
+                <div class="text-xs font-mono-num font-semibold">lg · 40px</div>
+              </div>
+              <div class="border ds-border p-4 text-center" style="border-radius: var(--radius-card); background-color: var(--bg-elevated);">
+                <div class="text-xs font-mono-num font-semibold">card · 56px</div>
+              </div>
+              <div class="border ds-border p-4 text-center" style="border-radius: var(--radius-pill); background-color: var(--bg-elevated);">
+                <div class="text-xs font-mono-num font-semibold">pill</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t ds-border pt-5">
+            <h3 class="text-base font-bold mb-2" data-i18n="focusTitle">Accessible Focus Ring</h3>
+            <p class="text-xs mb-3" style="color: var(--text-muted);" data-i18n="focusDesc">Press Tab or click below to preview keyboard focus treatment.</p>
+            <button type="button" class="btn btn-secondary" style="box-shadow: var(--focus-ring);" data-i18n="focusSample">Focused Trigger</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12-Column Grid Demo -->
+      <div class="ds-surface p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold" data-i18n="gridTitle">12-Column Responsive Grid</h3>
+          <span class="text-xs font-mono-num" style="color: var(--text-muted);">gutter: 24px</span>
+        </div>
+        <div class="grid-demo-12">
+          <div class="col-span-4 rounded-token-md p-3 text-center text-xs font-mono-num border ds-border" style="background-color: var(--bg-subtle);">4 cols</div>
+          <div class="col-span-4 rounded-token-md p-3 text-center text-xs font-mono-num border ds-border" style="background-color: var(--bg-subtle);">4 cols</div>
+          <div class="col-span-4 rounded-token-md p-3 text-center text-xs font-mono-num border ds-border" style="background-color: var(--bg-subtle);">4 cols</div>
+          <div class="col-span-12 md:col-span-8 rounded-token-md p-3 text-center text-xs font-mono-num border ds-border" style="background-color: var(--bg-elevated);">8 cols (Primary)</div>
+          <div class="col-span-12 md:col-span-4 rounded-token-md p-3 text-center text-xs font-mono-num border ds-border" style="background-color: var(--bg-elevated);">4 cols (Aside)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. CORE UI COMPONENTS
+         ====================================================================== -->
+    <section id="components" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b ds-border pb-4">
+        <div>
+          <p class="text-xs font-mono-num uppercase tracking-wider" style="color: var(--accent-text);">04 / COMPONENTS</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="secComponents">Core UI Components</h2>
+        </div>
+        <p class="text-xs" style="color: var(--text-muted);" data-i18n="compHint">Buttons, inputs, validation, badges & cards</p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Buttons & Badges -->
+        <div class="ds-surface p-6 space-y-6">
+          <div class="space-y-3">
+            <h3 class="text-base font-bold" data-i18n="btnTitle">Buttons</h3>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" class="btn btn-primary" data-i18n="btnPrimary">Primary</button>
+              <button type="button" class="btn btn-secondary" data-i18n="btnSecondary">Secondary</button>
+              <button type="button" class="btn btn-ghost" data-i18n="btnGhost">Ghost</button>
+              <button type="button" class="btn btn-alert" data-i18n="btnAlert">Alert</button>
+              <button type="button" class="btn btn-primary" disabled data-i18n="btnDisabled">Disabled</button>
+              <button type="button" id="demo-loading" class="btn btn-primary" data-i18n="btnSave">Save</button>
+            </div>
+          </div>
+
+          <div class="border-t ds-border pt-5 space-y-3">
+            <h3 class="text-base font-bold" data-i18n="badgeTitle">Semantic Badges</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full px-3 py-1 text-xs font-semibold" style="background-color: var(--bg-subtle); color: var(--text-primary);">Neutral</span>
+              <span class="rounded-full px-3 py-1 text-xs font-semibold" style="background-color: var(--status-success-bg); color: var(--status-success);">Success</span>
+              <span class="rounded-full px-3 py-1 text-xs font-semibold" style="background-color: var(--status-warning-bg); color: var(--status-warning);">Warning</span>
+              <span class="rounded-full px-3 py-1 text-xs font-semibold" style="background-color: var(--status-danger-bg); color: var(--status-danger);">Danger</span>
+            </div>
+          </div>
+
+          <div class="border-t ds-border pt-5 space-y-3">
+            <h3 class="text-base font-bold" data-i18n="skillBadgeTitle">Skills &amp; Stack Badges</h3>
+            <div class="skill-badges">
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">Power BI</span>
+              <span class="skill-badge">Excel</span>
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">n8n</span>
+              <span class="skill-badge">Automation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Controls & Validation -->
+        <div class="ds-surface p-6 space-y-4">
+          <h3 class="text-base font-bold" data-i18n="formTitle">Form Controls & Validation</h3>
+          <div>
+            <label for="demo-name" class="block text-xs font-semibold mb-1.5" data-i18n="labelName">Project Name</label>
+            <input id="demo-name" type="text" class="ds-input" value="Editorial Core v1" />
+            <p class="mt-1 text-xs" style="color: var(--text-muted);" data-i18n="helperName">Used across exported token manifests.</p>
+          </div>
+          <div>
+            <label for="demo-email" class="block text-xs font-semibold mb-1.5" data-i18n="labelEmail">Contact Email (Error State)</label>
+            <input id="demo-email" type="email" class="ds-input is-error" value="invalid-email@" aria-invalid="true" />
+            <p class="mt-1 text-xs font-medium" style="color: var(--status-danger);" data-i18n="errorEmail">Please enter a valid email address.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. DATA & ANALYTICS PATTERNS
+         ====================================================================== -->
+    <section id="analytics" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b ds-border pb-4">
+        <div>
+          <p class="text-xs font-mono-num uppercase tracking-wider" style="color: var(--accent-text);">05 / PATTERNS</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="secData">Data & Analytics Patterns</h2>
+        </div>
+        <p class="text-xs" style="color: var(--text-muted);" data-i18n="dataHint">Tabular numerals, deltas & chart series order</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="ds-surface p-5 space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);" data-i18n="kpi1Label">Active Systems</p>
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-3xl font-bold font-mono-num">14</span>
+            <span class="rounded-full px-2 py-0.5 text-xs font-mono-num font-semibold" style="background-color: var(--status-success-bg); color: var(--status-success);">+18.4%</span>
+          </div>
+        </div>
+        <div class="ds-surface p-5 space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);" data-i18n="kpi2Label">Contrast Pass Rate (sample)</p>
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-3xl font-bold font-mono-num">98.2%</span>
+            <span class="rounded-full px-2 py-0.5 text-xs font-mono-num font-semibold" style="background-color: var(--status-success-bg); color: var(--status-success);">AA Ready</span>
+          </div>
+        </div>
+        <div class="ds-surface p-5 space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);" data-i18n="kpi3Label">Pending Audits</p>
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-3xl font-bold font-mono-num">3</span>
+            <span class="rounded-full px-2 py-0.5 text-xs font-mono-num font-semibold" style="background-color: var(--status-danger-bg); color: var(--status-danger);">-2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading / Empty / Error states -->
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="ds-surface p-5 space-y-3" aria-busy="true">
+          <p class="text-xs font-semibold" data-i18n="stateLoading">Loading data…</p>
+          <div class="skeleton w-full"></div>
+          <div class="skeleton w-2/3"></div>
+        </div>
+        <div class="ds-surface p-5 space-y-2">
+          <p class="text-sm font-bold" data-i18n="stateEmpty">No data yet</p>
+          <p class="text-xs" style="color: var(--text-muted);" data-i18n="stateEmptyHint">Add your first record to see it here.</p>
+        </div>
+        <div class="ds-surface p-5 space-y-3">
+          <p class="text-sm font-bold" style="color: var(--status-danger);" data-i18n="stateError">Could not load data</p>
+          <button type="button" id="retry" class="btn btn-secondary text-xs" data-i18n="retryBtn">Retry</button>
+        </div>
+      </div>
+
+      <!-- Chart Series Order Bar -->
+      <div class="ds-surface p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold" data-i18n="chartTitle">Categorical Chart Palette Order</h3>
+          <span class="text-xs font-mono-num" style="color: var(--text-muted);">1 → 5</span>
+        </div>
+        <div class="grid grid-cols-5 overflow-hidden rounded-lg border ds-border h-10">
+          <div id="chart-1" style="background-color: var(--chart-1);"></div>
+          <div style="background-color: #2AA6A0;" title="#2AA6A0"></div>
+          <div style="background-color: #B84C3E;" title="#B84C3E"></div>
+          <div style="background-color: #C98A2E;" title="#C98A2E"></div>
+          <div style="background-color: #5E6C84;" title="#5E6C84"></div>
+        </div>
+      </div>
+
+      <!-- Sortable Table -->
+      <div class="ds-surface overflow-x-auto">
+        <table class="w-full text-start border-collapse text-sm">
+          <thead>
+            <tr class="border-b ds-border text-xs uppercase tracking-wider" style="background-color: var(--bg-subtle); color: var(--text-secondary);">
+              <th class="py-3 px-4 text-start font-semibold">
+                <button type="button" id="sort-name" class="inline-flex items-center gap-1 font-semibold hover:opacity-80" data-i18n="colModule">Module ↕</button>
+              </th>
+              <th class="py-3 px-4 text-start font-semibold" data-i18n="colStatus">Status</th>
+              <th class="py-3 px-4 text-end font-semibold">
+                <button type="button" id="sort-tokens" class="inline-flex items-center gap-1 font-semibold hover:opacity-80" data-i18n="colTokens">Tokens ↕</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y ds-border"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       EXPORT DRAWER (CSS VARIABLES & W3C JSON)
+       ======================================================================== -->
+  <div id="export-backdrop" class="fixed inset-0 z-50 hidden" aria-hidden="true"></div>
+  <aside
+    id="export-drawer"
+    class="fixed top-0 bottom-0 end-0 z-50 flex w-full max-w-xl flex-col border-s ds-border translate-x-full transition-transform duration-200"
+    style="background-color: var(--bg-surface);"
+    aria-label="Export design tokens"
+    role="dialog"
+    aria-modal="true"
+    inert
+  >
+    <div class="flex items-center justify-between border-b ds-border px-5 py-4">
+      <div>
+        <h3 class="text-base font-bold" data-i18n="drawerTitle">Export Design Tokens</h3>
+        <p class="text-xs" style="color: var(--text-muted);" data-i18n="drawerSub">CSS Custom Properties & W3C Format</p>
+      </div>
+      <button id="close-export" type="button" class="btn btn-secondary h-9 px-3 text-xs" data-i18n="closeBtn">Close</button>
+    </div>
+
+    <div class="flex items-center gap-2 border-b ds-border px-5 py-3">
+      <button id="tab-css" type="button" class="btn btn-primary h-8 px-3 text-xs">CSS Variables</button>
+      <button id="tab-json" type="button" class="btn btn-secondary h-8 px-3 text-xs">W3C JSON</button>
+      <button id="copy-export" type="button" class="btn btn-ghost h-8 px-3 text-xs ms-auto" data-i18n="copyCode">Copy Code</button>
+    </div>
+
+    <pre id="export-code" class="flex-1 overflow-auto p-5 text-xs font-mono-num leading-relaxed" style="color: var(--text-primary);"></pre>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       DATA & TRANSLATIONS
+       ======================================================================== */
+    const SWATCHES_LIGHT = [
+      {
+        titleEn: 'Brand Core',
+        titleAr: 'ألوان الهوية الأساسية',
+        items: [
+          { name: 'Deep Navy', hex: '#14213D', fg: '#F4F0E4' },
+          { name: 'Warm Cream', hex: '#F4F0E4', fg: '#14213D' },
+          { name: 'Teal', hex: '#2AA6A0', fg: '#0E1626' },
+          { name: 'Brick Red', hex: '#B84C3E', fg: '#FFFFFF' },
+        ],
+      },
+      {
+        titleEn: 'Neutrals & Surfaces',
+        titleAr: 'المحايدات والأسطح',
+        items: [
+          { name: 'Page', hex: '#F4F0E4', fg: '#14213D' },
+          { name: 'Surface', hex: '#FAF8F2', fg: '#14213D' },
+          { name: 'Border Subtle', hex: '#D8D1C1', fg: '#14213D' },
+          { name: 'Border Strong', hex: '#B8B0A0', fg: '#14213D' },
+          { name: 'Text Secondary', hex: '#3A475E', fg: '#F4F0E4' },
+        ],
+      },
+      {
+        titleEn: 'Semantic States',
+        titleAr: 'ألوان الحالات الوظيفية',
+        items: [
+          { name: 'Success', hex: '#17705A', fg: '#FFFFFF' },
+          { name: 'Warning', hex: '#855715', fg: '#FFFFFF' },
+          { name: 'Danger', hex: '#A33F32', fg: '#FFFFFF' },
+          { name: 'Accent Text', hex: '#146E6A', fg: '#FFFFFF' },
+        ],
+      },
+    ];
+
+    const SWATCHES_DARK = [
+      {
+        titleEn: 'Brand Core',
+        titleAr: 'ألوان الهوية الأساسية',
+        items: [
+          { name: 'Deep Navy', hex: '#14213D', fg: '#F4F0E4' },
+          { name: 'Warm Cream', hex: '#F4F0E4', fg: '#14213D' },
+          { name: 'Teal', hex: '#2AA6A0', fg: '#0E1626' },
+          { name: 'Brick Red', hex: '#B84C3E', fg: '#FFFFFF' },
+        ],
+      },
+      {
+        titleEn: 'Neutrals & Surfaces',
+        titleAr: 'المحايدات والأسطح',
+        items: [
+          { name: 'Page', hex: '#0E1626', fg: '#F4F0E4' },
+          { name: 'Surface', hex: '#14213D', fg: '#F4F0E4' },
+          { name: 'Border Subtle', hex: '#243452', fg: '#F4F0E4' },
+          { name: 'Border Strong', hex: '#56709F', fg: '#FFFFFF' },
+          { name: 'Text Secondary', hex: '#CBD5E1', fg: '#14213D' },
+        ],
+      },
+      {
+        titleEn: 'Semantic States',
+        titleAr: 'ألوان الحالات الوظيفية',
+        items: [
+          { name: 'Success', hex: '#34B395', fg: '#0E1626' },
+          { name: 'Warning', hex: '#E0A64B', fg: '#0E1626' },
+          { name: 'Danger', hex: '#E8897C', fg: '#0E1626' },
+          { name: 'Accent', hex: '#38BDB7', fg: '#0E1626' },
+        ],
+      },
+    ];
+
+    const SPACING_STEPS = [
+      { token: 'space-1', px: 4 },
+      { token: 'space-2', px: 8 },
+      { token: 'space-3', px: 12 },
+      { token: 'space-4', px: 16 },
+      { token: 'space-6', px: 24 },
+      { token: 'space-8', px: 32 },
+      { token: 'space-12', px: 48 },
+      { token: 'space-16', px: 64 },
+    ];
+
+    const TABLE_ROWS = [
+      { nameEn: 'Color Tokens', nameAr: 'توكنز الألوان', status: 'Final', tokens: 24 },
+      { nameEn: 'Typography Scale', nameAr: 'مقياس الخطوط', status: 'Final', tokens: 18 },
+      { nameEn: 'Spacing & Grid', nameAr: 'المسافات والشبكة', status: 'Final', tokens: 12 },
+      { nameEn: 'Core Components', nameAr: 'العناصر الأساسية', status: 'Draft', tokens: 32 },
+    ];
+
+    const I18N = {
+      en: {
+        brandTitle: 'Editorial Core',
+        brandSub: 'Mohamed Qora · Living Styleguide',
+        navColors: 'Colors',
+        navType: 'Typography',
+        navSpacing: 'Spacing & Grid',
+        navComponents: 'Components',
+        navData: 'Data Patterns',
+        exportBtn: 'Export Tokens',
+        heroBadge: 'Hairline System · WCAG AA Minded',
+        heroTitle: 'Editorial Core Design System',
+        heroDesc: 'A calm, high-clarity personal system built around Deep Navy, Warm Cream, Teal, and Brick Red — engineered for long-form reading, structured UI, and bilingual RTL/LTR parity.',
+        secColors: 'Color Tokens & Swatches',
+        copyHint: 'Click any swatch to copy its HEX code',
+        secType: 'Typography Scale & Measure',
+        sampleDisplay: 'Clarity Over Noise',
+        sampleH1: 'System Architecture',
+        sampleH2: 'Foundations & Tokens',
+        sampleH3: 'Component Anatomy',
+        sampleH4: 'Section Subheading',
+        sampleBody: 'Long-form paragraphs stay capped at a 680px measure (~65–75 characters) so eye tracking stays effortless across essays, case studies, and documentation.',
+        sampleSmall: 'Secondary labels, helper text, and table metadata.',
+        secSpacing: 'Spacing, Grid & Radius',
+        spacingScaleTitle: '4px / 8px Spacing Scale',
+        radiusTitle: 'Border Radius Tokens',
+        focusTitle: 'Accessible Focus Ring',
+        focusDesc: 'Press Tab or click below to preview keyboard focus treatment.',
+        focusSample: 'Focused Trigger',
+        gridTitle: '12-Column Responsive Grid',
+        secComponents: 'Core UI Components',
+        compHint: 'Buttons, inputs, validation, badges & cards',
+        btnTitle: 'Buttons',
+        btnPrimary: 'Primary',
+        btnSecondary: 'Secondary',
+        btnGhost: 'Ghost',
+        btnAlert: 'Alert',
+        btnDisabled: 'Disabled',
+        badgeTitle: 'Semantic Badges',
+        skillBadgeTitle: 'Skills & Stack Badges',
+        formTitle: 'Form Controls & Validation',
+        labelName: 'Project Name',
+        helperName: 'Used across exported token manifests.',
+        labelEmail: 'Contact Email (Error State)',
+        errorEmail: 'Please enter a valid email address.',
+        secData: 'Data & Analytics Patterns',
+        dataHint: 'Tabular numerals, deltas & chart series order',
+        kpi1Label: 'Active Systems',
+        kpi2Label: 'Contrast Pass Rate (sample)',
+        kpi3Label: 'Pending Audits',
+        chartTitle: 'Categorical Chart Palette Order',
+        colModule: 'Module ↕',
+        colStatus: 'Status',
+        colTokens: 'Tokens ↕',
+        drawerTitle: 'Export Design Tokens',
+        drawerSub: 'CSS Custom Properties & W3C Format',
+        closeBtn: 'Close',
+        copyCode: 'Copy Code',
+        copied: 'Copied',
+        menuBtn: 'Menu', btnSave: 'Save', stateLoading: 'Loading data…', stateEmpty: 'No data yet', stateEmptyHint: 'Add your first record to see it here.', stateError: 'Could not load data', retryBtn: 'Retry',
+      },
+      ar: {
+        brandTitle: 'إديتوريال كور',
+        brandSub: 'محمد قورة · دليل التصميم التفاعلي',
+        navColors: 'الألوان',
+        navType: 'الخطوط',
+        navSpacing: 'المسافات والشبكة',
+        navComponents: 'العناصر',
+        navData: 'عرض البيانات',
+        exportBtn: 'تصدير التوكنز',
+        heroBadge: 'نظام بحدود رفيعة · تباين واضح',
+        heroTitle: 'نظام تصميم إديتوريال كور',
+        heroDesc: 'نظام شخصي هادي وواضح مبني على الكحلي العميق، الكريمي الدافئ، التيل، والأحمر الطوبي — مصمم للقراءة الطويلة، الواجهات المنظمة، ودعم العربي والإنجليزي.',
+        secColors: 'الألوان والتوكنز',
+        copyHint: 'اضغط على أي لون لنسخ كود HEX',
+        secType: 'مقياس الخطوط وطول السطر',
+        sampleDisplay: 'الوضوح أهم من الزحمة',
+        sampleH1: 'هيكلة النظام',
+        sampleH2: 'الأساسات والتوكنز',
+        sampleH3: 'تشريح العناصر',
+        sampleH4: 'عنوان فرعي',
+        sampleBody: 'الفقرات الطويلة بتقف عند حد ٦٨٠ بكسل تقريبًا عشان حركة العين تفضل مريحة في المقالات، الكيس ستاديز، والتوثيق.',
+        sampleSmall: 'ليبلز ثانوية، نصوص مساعدة، وتفاصيل الجداول.',
+        secSpacing: 'المسافات والشبكة والحواف',
+        spacingScaleTitle: 'مقياس المسافات ٤ / ٨ بكسل',
+        radiusTitle: 'استدارة الحواف',
+        focusTitle: 'إطار التركيز للكيبورد',
+        focusDesc: 'جرب Tab أو اضغط هنا لمعاينة حالة التركيز.',
+        focusSample: 'عنصر في حالة تركيز',
+        gridTitle: 'شبكة ١٢ عمود متجاوبة',
+        secComponents: 'العناصر الأساسية',
+        compHint: 'أزرار، حقول إدخال، رسائل خطأ، وبادجات',
+        btnTitle: 'الأزرار',
+        btnPrimary: 'أساسي',
+        btnSecondary: 'ثانوي',
+        btnGhost: 'شفاف',
+        btnAlert: 'تنبيه',
+        btnDisabled: 'معطّل',
+        badgeTitle: 'بادجات الحالات',
+        skillBadgeTitle: 'بادجات المهارات والتقنيات',
+        formTitle: 'النماذج والتحقق من المدخلات',
+        labelName: 'اسم المشروع',
+        helperName: 'يُستخدم في ملفات التوكنز المصدّرة.',
+        labelEmail: 'البريد الإلكتروني (حالة خطأ)',
+        errorEmail: 'من فضلك اكتب بريد إلكتروني صحيح.',
+        secData: 'أنماط البيانات والتحليلات',
+        dataHint: 'أرقام متساوية العرض، نسب التغير، وترتيب الشارت',
+        kpi1Label: 'الأنظمة النشطة',
+        kpi2Label: 'نسبة اجتياز التباين (مثال)',
+        kpi3Label: 'مراجعات معلقة',
+        chartTitle: 'ترتيب ألوان السلاسل في الشارتات',
+        colModule: 'العنصر ↕',
+        colStatus: 'الحالة',
+        colTokens: 'التوكنز ↕',
+        drawerTitle: 'تصدير توكنز التصميم',
+        drawerSub: 'متغيرات CSS وصيغة W3C JSON',
+        closeBtn: 'إغلاق',
+        copyCode: 'نسخ الكود',
+        copied: 'تم النسخ',
+        menuBtn: 'القائمة', btnSave: 'حفظ', stateLoading: 'جاري تحميل البيانات…', stateEmpty: 'مفيش بيانات لسه', stateEmptyHint: 'ضيف أول سجل عشان يظهر هنا.', stateError: 'معرفناش نحمّل البيانات', retryBtn: 'إعادة المحاولة',
+      },
+    };
+
+    function cssExport() {
+      const s = getComputedStyle(document.documentElement);
+      const names = new Set();
+      for (const sheet of document.styleSheets) {
+        let rules;
+        try { rules = sheet.cssRules; } catch { continue; }
+        for (const r of rules) {
+          if (r.selectorText === ':root') for (const p of r.style) if (p.startsWith('--') && !p.startsWith('--tw-')) names.add(p);
+        }
+      }
+      return ':root {\n' + [...names].map((n) => `  ${n}: ${s.getPropertyValue(n).trim()};`).join('\n') + '\n}';
+    }
+
+    const JSON_EXPORT = JSON.stringify({
+      $schema: 'https://tr.designtokens.org/format/',
+      brand: 'Editorial Core',
+      color: {
+        navy: { $type: 'color', $value: '#14213D' },
+        cream: { $type: 'color', $value: '#F4F0E4' },
+        teal: { $type: 'color', $value: '#2AA6A0' },
+        brick: { $type: 'color', $value: '#B84C3E' },
+      },
+      typography: {
+        fontFamilyEn: { $type: 'fontFamily', $value: 'Manrope' },
+        fontFamilyAr: { $type: 'fontFamily', $value: 'Readex Pro' },
+        fontFamilyMono: { $type: 'fontFamily', $value: 'JetBrains Mono' },
+      },
+    }, null, 2);
+
+    /* ========================================================================
+       STATE & RENDERING
+       ======================================================================== */
+    let currentLang = 'en';
+    let sortKey = 'tokens';
+    let sortAsc = false;
+    let exportFormat = 'css';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${I18N[currentLang].copied}: ${text.slice(0, 28)}`);
+      } catch {
+        showToast(I18N[currentLang].copied);
+      }
+    }
+
+    function renderSwatches() {
+      const container = document.getElementById('swatch-groups');
+      container.innerHTML = (isDark() ? SWATCHES_DARK : SWATCHES_LIGHT).map((group) => `
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold" style="color: var(--text-secondary);">${currentLang === 'ar' ? group.titleAr : group.titleEn}</h3>
+          <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
+            ${group.items.map((item) => `
+              <button
+                type="button"
+                data-hex="${item.hex}"
+                class="swatch-btn ds-surface overflow-hidden text-start transition-transform hover:-translate-y-0.5"
+              >
+                <div class="h-16 w-full flex items-end p-2.5 text-xs font-mono-num font-semibold" style="background-color: ${item.hex}; color: ${item.fg};">
+                  ${item.hex}
+                </div>
+                <div class="p-3">
+                  <div class="text-xs font-semibold truncate">${item.name}</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.dataset.hex));
+      });
+    }
+
+    function renderSpacing() {
+      const container = document.getElementById('spacing-bars');
+      container.innerHTML = SPACING_STEPS.map((step) => `
+        <div class="flex items-center gap-3">
+          <span class="w-20 text-xs font-mono-num shrink-0" style="color: var(--text-muted);">${step.token}</span>
+          <div class="h-2.5 rounded-full" style="width: ${Math.min(step.px * 3, 220)}px; background-color: var(--accent-primary);"></div>
+          <span class="text-xs font-mono-num ms-auto">${step.px}px</span>
+        </div>
+      `).join('');
+    }
+
+    function renderTable() {
+      const sorted = [...TABLE_ROWS].sort((a, b) => {
+        if (sortKey === 'tokens') {
+          return sortAsc ? a.tokens - b.tokens : b.tokens - a.tokens;
+        }
+        const aVal = currentLang === 'ar' ? a.nameAr : a.nameEn;
+        const bVal = currentLang === 'ar' ? b.nameAr : b.nameEn;
+        return sortAsc ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+      });
+
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = sorted.map((row) => {
+        const isFinal = row.status === 'Final';
+        return `
+          <tr>
+            <td class="py-3 px-4 font-medium">${currentLang === 'ar' ? row.nameAr : row.nameEn}</td>
+            <td class="py-3 px-4">
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold" style="background-color: ${isFinal ? 'var(--status-success-bg)' : 'var(--status-warning-bg)'}; color: ${isFinal ? 'var(--status-success)' : 'var(--status-warning)'};">
+                ${row.status}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-end font-mono-num">${row.tokens}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function applyI18n() {
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderSwatches();
+      renderTable();
+    }
+
+    /* ========================================================================
+       EVENTS
+       ======================================================================== */
+
+
+    document.getElementById('toggle-dir').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      applyI18n();
+    });
+
+    document.getElementById('sort-name').addEventListener('click', () => {
+      sortAsc = sortKey === 'name' ? !sortAsc : true;
+      sortKey = 'name';
+      renderTable();
+    });
+
+    document.getElementById('sort-tokens').addEventListener('click', () => {
+      sortAsc = sortKey === 'tokens' ? !sortAsc : false;
+      sortKey = 'tokens';
+      renderTable();
+    });
+
+    // Export Drawer
+    const drawer = document.getElementById('export-drawer');
+    const backdrop = document.getElementById('export-backdrop');
+    const exportCode = document.getElementById('export-code');
+
+    function setExportTab(format) {
+      exportFormat = format;
+      exportCode.textContent = format === 'css' ? cssExport() : JSON_EXPORT;
+      document.getElementById('tab-css').className = `btn h-8 px-3 text-xs ${format === 'css' ? 'btn-primary' : 'btn-secondary'}`;
+      document.getElementById('tab-json').className = `btn h-8 px-3 text-xs ${format === 'json' ? 'btn-primary' : 'btn-secondary'}`;
+    }
+
+    function openDrawer() {
+      setExportTab(exportFormat);
+      backdrop.classList.remove('hidden');
+      drawer.classList.remove('translate-x-full');
+      opener = document.activeElement;
+      drawer.inert = false;
+      document.getElementById('close-export').focus();
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.add('hidden');
+      drawer.inert = true;
+      if (opener) opener.focus();
+    }
+
+    let opener = null;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { if (!drawer.inert) closeDrawer(); else setMenu(false); return; }
+      if (e.key !== 'Tab' || drawer.inert) return;
+      const f = [...drawer.querySelectorAll('button')];
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('toggle-menu');
+    const mobileNav = document.getElementById('mobile-nav');
+    function setMenu(open) {
+      mobileNav.classList.toggle('hidden', !open);
+      mobileNav.classList.toggle('flex', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    }
+    menuBtn.addEventListener('click', () => setMenu(mobileNav.classList.contains('hidden')));
+    mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+    // Loading demo
+    ['demo-loading', 'retry'].forEach((id) => {
+      const b = document.getElementById(id);
+      b.addEventListener('click', () => {
+        b.classList.add('is-loading'); b.disabled = true;
+        setTimeout(() => { b.classList.remove('is-loading'); b.disabled = false; }, 1500);
+      });
+    });
+
+    // Theme
+    document.getElementById('toggle-theme').addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      setTheme(next);
+    });
+
+    document.getElementById('open-export').addEventListener('click', openDrawer);
+    document.getElementById('close-export').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    document.getElementById('tab-css').addEventListener('click', () => setExportTab('css'));
+    document.getElementById('tab-json').addEventListener('click', () => setExportTab('json'));
+    document.getElementById('copy-export').addEventListener('click', () => copyText(exportCode.textContent));
+
+    function setTheme(t) {
+      document.documentElement.dataset.theme = t;
+      document.getElementById('toggle-theme').textContent = t === 'dark' ? 'Light' : 'Dark';
+      renderSwatches();
+      if (!drawer.inert) setExportTab(exportFormat);
+    }
+
+    // Initial Render
+    document.getElementById('toggle-theme').textContent = isDark() ? 'Light' : 'Dark';
+    renderSpacing();
+    applyI18n();
+  </script>
+</body>
+</html>
