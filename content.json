@@ -18,7 +18,6 @@
     "ctaButtonLabel": "Work With Me"
   },
   "services": {
-    "eyebrow": "From messy exports to reports you can trust",
     "title": "Services",
     "subtitle": "I help e-commerce teams clean their data, see what matters, and stop building reports by hand.",
     "items": [
@@ -46,7 +45,6 @@
     ]
   },
   "projectsSection": {
-    "eyebrow": "My Work",
     "title": "Projects",
     "subtitle": "Data projects that turn messy information into clear insights, save time, and help businesses make better decisions.",
     "ctaLabel": "Show Project"
@@ -133,7 +131,6 @@
     ]
   },
   "resume": {
-    "eyebrow": "What do I do?",
     "title": "About",
     "subtitle": "I help retail and e-commerce businesses get a clear picture of what's happening in their business.\n\nWhen information is spread across different files, it's hard to see the full picture. Bringing everything together and preparing reports by hand takes time.\n\nI organize your data, build easy-to-read dashboards, and automate reports so you can find the information you need without digging through spreadsheets or preparing the same reports again and again.\n\nI start with what you need to know, then build a solution around your data and the tools you already use.",
     "fileLabel": "MOHAMED QORA.pdf",

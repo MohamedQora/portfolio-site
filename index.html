@@ -175,20 +175,6 @@
 
     /* Section Headers */
     .section-header { max-width: 680px; margin-bottom: 52px; }
-    .section-eyebrow {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-      background: linear-gradient(135deg, var(--accent-teal-soft), rgba(var(--accent-rgb), 0.22));
-      border: 1px solid var(--accent-teal-border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-      box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.18);
-    }
     .section-title { font-size: clamp(1.9rem, 3.2vw, 2.5rem); font-weight: 700; margin-bottom: 14px; }
     .section-subtitle { color: var(--text-primary); font-size: 1.05rem; }
 
@@ -402,6 +388,7 @@
     }
     .cap-num {
       font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+      color: var(--bg-surface);
       background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-hover));
       border: 1px solid var(--accent-teal-border);
       display: inline-block; padding: 4px 10px; border-radius: var(--radius-sm); margin-bottom: 18px;
@@ -813,7 +800,6 @@
 
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow" id="servicesEyebrow">What I Deliver</span>
           <h2 class="section-title" id="servicesTitle">Services</h2>
           <p class="section-subtitle" id="servicesSubtitle">
             Structured data foundations paired with practical automation so your team makes decisions from trusted numbers.
@@ -834,7 +820,6 @@
 
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow" id="projectsEyebrow">Selected Work</span>
           <h2 class="section-title" id="projectsTitle">Featured Projects</h2>
           <p class="section-subtitle" id="projectsSubtitle">
             End-to-end analytics engineering and automation systems designed for accuracy, speed, and measurable business ROI.
@@ -863,7 +848,6 @@
 
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow" id="resumeEyebrow">Resume</span>
           <h2 class="section-title" id="resumeTitle">Resume</h2>
           <p class="section-subtitle" id="resumeSubtitle">
             Open the hosted Google Drive resume directly in a new tab.
@@ -1017,7 +1001,6 @@
       "ctaButtonLabel": "Work With Me"
     },
     "services": {
-      "eyebrow": "What I Deliver",
       "title": "Services",
       "subtitle": "Structured data foundations paired with practical automation so your team makes decisions from trusted numbers.",
       "items": [
@@ -1052,7 +1035,6 @@
       ]
     },
     "projectsSection": {
-      "eyebrow": "Selected Work",
       "title": "Featured Projects",
       "subtitle": "End-to-end analytics engineering and automation systems designed for accuracy, speed, and measurable business ROI.",
       "ctaLabel": "Show Project"
@@ -1144,7 +1126,6 @@
       ]
     },
     "resume": {
-      "eyebrow": "Resume",
       "title": "Resume",
       "subtitle": "Open the hosted Google Drive resume directly in a new tab.",
       "fileLabel": "MOHAMED QORA.pdf",
@@ -1267,7 +1248,6 @@
       }
 
       if (data.services) {
-        document.getElementById("servicesEyebrow").textContent = data.services.eyebrow || "";
         document.getElementById("servicesTitle").textContent = data.services.title || "";
         document.getElementById("servicesSubtitle").textContent = data.services.subtitle || "";
 
@@ -1286,7 +1266,6 @@
       }
 
       if (data.projectsSection) {
-        document.getElementById("projectsEyebrow").textContent = data.projectsSection.eyebrow || "";
         document.getElementById("projectsTitle").textContent = data.projectsSection.title || "";
         document.getElementById("projectsSubtitle").textContent = data.projectsSection.subtitle || "";
       }
@@ -1359,7 +1338,6 @@
       }
 
       if (data.resume) {
-        document.getElementById("resumeEyebrow").textContent = data.resume.eyebrow || "Resume";
         document.getElementById("resumeTitle").textContent = data.resume.title || "Resume";
         document.getElementById("resumeSubtitle").textContent = data.resume.subtitle || "";
         document.getElementById("resumeFileLabel").textContent = data.resume.fileLabel || "MOHAMED QORA.pdf";
