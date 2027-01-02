@@ -3,67 +3,71 @@
     "brand": "Mohamed Qora",
     "title": "Mohamed Qora — Data Analyst",
     "copyright": "© 2026 Mohamed Qora",
-    "builtBy": "By Mohamed Qora"
+    "builtBy": "DATA ANALYST · EGYPT / REMOTE"
   },
   "hero": {
-    "headlinePrefix": "Do you have",
-    "headlineHighlight": " Messy data?",
-    "subtitle": "I turn them into clean data, clear dashboards, and automated reports for e-commerce and retail",
+    "headlinePrefix": "Messy data? I turn it into",
+    "headlineHighlight": "clear decisions.",
+    "headlineSuffix": "",
+    "subtitle": "I clean scattered store data, build executive Power BI dashboards, and automate weekly reports for e-commerce and retail teams.",
     "profileImage": "/images/Cinematic Navy Suit Headshot.png",
     "profileAlt": "Mohamed Qora Portrait",
     "initials": "MQ",
-    "primaryCtaLabel": "Proof of work",
+    "primaryCtaLabel": "View Projects",
     "primaryCtaHref": "#projects",
     "secondaryCtaLabel": "Preview Resume",
     "ctaButtonLabel": "Work With Me"
   },
   "services": {
-    "title": "Services",
-    "subtitle": "I help e-commerce teams clean their data, see what matters, and stop building reports by hand.",
+    "eyebrow": "SERVICES",
+    "title": "How I help e-commerce teams",
+    "subtitle": "Turn scattered spreadsheets into reliable numbers your team trusts.",
     "items": [
       {
         "number": "01",
         "title": "Data Cleaning & Preparation",
         "problem": "Your store's data is messy, scattered, and hard to understand.",
         "agitation": "It's difficult to see what's really happening in your business, and fixing everything by hand takes hours.",
-        "solution": "Turn messy files into clear, organized data you can work with."
+        "solution": "Turn messy, scattered store files into structured, reliable datasets ready for analysis."
       },
       {
         "number": "02",
         "title": "Executive Dashboards",
         "problem": "Your business numbers are spread across different files, leaving you without a clear picture of how your business is doing.",
         "agitation": "Putting them together makes every meeting harder.",
-        "solution": "Get one clear view of your business without jumping between spreadsheets.\nSee what's working, what's not, and where to take action."
+        "solution": "One clear Power BI view for sales, products, and customers without jumping between tabs."
       },
       {
         "number": "03",
         "title": "Automated Reports",
         "problem": "You spend hours preparing the same report every week.",
         "agitation": "The work keeps coming back, even when nothing changes.",
-        "solution": "Get reports ready automatically, saving time and reducing the risk of errors."
+        "solution": "Replace hours of weekly manual reporting with hands-free workflows and fewer errors."
       }
     ]
   },
   "projectsSection": {
-    "title": "Projects",
-    "subtitle": "Data projects that turn messy information into clear insights, save time, and help businesses make better decisions.",
-    "ctaLabel": "Show Project"
+    "eyebrow": "FEATURED PROJECTS",
+    "title": "Proof of work",
+    "subtitle": "Real analytics builds turning messy business data into clear decisions.",
+    "ctaLabel": "View Case Study"
   },
   "projects": [
     {
+      "id": "sales-performance",
       "title": "Sales Performance Analysis",
       "cardImage": "/images/product report.png",
-      "cardImageAlt": "Sales Performance Analysis",
-      "summaryProblem": "Sales were growing, but it was unclear what drives profit and where the business should focus.",
-      "summarySolution": "Organized sales data and built a 3-page interactive dashboard to track sales, products, and customers.",
+      "cardImageAlt": "Sales Performance Analysis Power BI dashboard",
+      "summaryProblem": "Unclear what drives profit across growing sales.",
+      "summarySolution": "3-page interactive Power BI dashboard tracking sales, products, and customers.",
       "impactLabel": "Sales Analyzed",
       "impactValue": "$29.36M",
       "tags": [
         "PostgreSQL",
         "Power BI",
-        "Data Cleaning",
         "DAX",
-        "Business intelligence"
+        "Data Cleaning",
+        "Business Intelligence"
       ],
       "caseStudy": {
         "context": "A retail company selling bikes, accessories, and clothing wanted to better understand its sales performance.\nThe dataset covers $29.36M in sales, 28K orders, and 18.4K+ customers between 2010 and 2014.",
@@ -77,25 +81,24 @@
         "coreBusinessProblem": "Sales were growing fast, but the company needed to understand:\n- Which products generate the most sales and profit?\n- Which markets and customers contribute the most?\n- Where should the business focus to improve performance?",
         "approach": "- Organized raw data into three layers: Raw → Clean → Analysis-Ready.\n- Connected sales data to customers, products, and dates.\n- Measured sales, profit, growth, margins, and customer performance.\n- Built three interactive dashboard pages: Sales, Products, and Customers.",
         "outcome": "A single interactive report that reveals what sells, what earns, and who buys, helping the business identify opportunities and make better decisions.",
-        "insightsAndRecommendations": "Product Performance\n\nBikes bring 96.4% of total sales with a 39.2% profit margin, while accessories have a higher margin of 62.8%. Some clothing items have margins as low as 22–23%.\nOffer accessories with every bike and review the prices and costs of low-profit clothing items.\n\n\nMarket Performance\n\nThe US and Australia bring 63% of total sales.\nFocus on keeping these markets strong while looking for ways to grow in other markets.\n\n\nCustomer Performance\nThe top 20% of customers bring 66% of total sales.\nReward these customers with special offers to encourage them to keep buying.\n\n\nSeasonal Sales\nSales are highest in June and December.\nPrepare enough stock 6–8 weeks before these busy months."
+        "insightsAndRecommendations": "Product Performance\nBikes bring 96.4% of total sales with a 39.2% profit margin, while accessories have a higher margin of 62.8%. Some clothing items have margins as low as 22–23%.\nOffer accessories with every bike and review the prices and costs of low-profit clothing items.\n\nMarket Performance\nThe US and Australia bring 63% of total sales.\nFocus on keeping these markets strong while looking for ways to grow in other markets.\n\nCustomer Performance\nThe top 20% of customers bring 66% of total sales.\nReward these customers with special offers to encourage them to keep buying.\n\nSeasonal Sales\nSales are highest in June and December.\nPrepare enough stock 6–8 weeks before these busy months."
       }
     },
     {
       "id": "taskflow",
-      "title": "Funnel Analysis, Cohort Analysis, and Retention",
+      "title": "Funnel, Cohort & Retention Analysis",
       "cardImage": "/images/2. Churn analysis.png",
-      "cardImageAlt": "TaskFlow Product Analytics preview",
-      "summaryProblem": "Most free-trial users never become paying customers, and it was unclear where they drop off or what makes them pay.",
-      "summarySolution": "Analyzed the signup journey, user activity, and retention through a 5-page interactive dashboard.",
+      "cardImageAlt": "Funnel, Cohort & Retention Analysis Power BI dashboard",
+      "summaryProblem": "Most free-trial users dropped off before paying.",
+      "summarySolution": "5-page interactive dashboard tracking signup journey, activation, and retention.",
       "impactLabel": "Trial-to-Paid Conversion",
-      "impactValue": "6.5% of Free-Trial Users Became Paying Customers",
+      "impactValue": "6.5%",
       "tags": [
         "PostgreSQL",
         "Power BI",
-        "Cohort Retention",
         "Funnel Analysis",
-        "DAX",
-        "Customer Retention"
+        "Cohort Retention",
+        "DAX"
       ],
       "caseStudy": {
         "context": "TaskFlow is a project management tool for small teams that offers a 14-day free trial.\n\nThe simulated dataset covers 4,980 signups, tracking users from registration to payment or cancellation.",
@@ -110,8 +113,8 @@
         "techStack": "- PostgreSQL: Cleaned, organized, and analyzed user activity data.\n- Power BI & DAX: Built calculations, KPIs, and interactive dashboards.",
         "coreBusinessProblem": "Most users signed up for a free trial but never became paying customers.\n\nThe business needed to understand:\n- Where do users stop using the product?\n- What actions make users more likely to pay?\n- How many customers leave after becoming paid users?",
         "approach": "- Checked and cleaned the data.\n- Tracked each user from signup to payment.\n- Measured onboarding progress and trial conversion.\n- Analyzed cancellations and weekly return rates.\n- Compared user behavior across different channels and company sizes.",
-        "outcome": "A 5-page interactive dashboard showing where users drop off, what actions are linked to paid subscriptions, and how customers behave over time.",
-        "insightsAndRecommendations": "Onboarding Progress\n\nOnly 51% of users who start onboarding create a project.\nMake onboarding shorter and guide users directly toward creating their first project.\n\n\nTeam Engagement\n\nOnly 49% of users who create a project invite a teammate.\nEncourage users to invite a teammate immediately after creating their first project.\n\n\nTrial Conversion\n\nUsers who create a project and invite a teammate are much more likely to pay: 29% compared to less than 1% for other users.\nMake these two actions the main goals of the free trial.\n\n\nUser Drop-Off\nDrop-off after onboarding is similar across different channels and company sizes.\nFocus on improving the product experience for all users before targeting specific groups.\n\n\nCustomer Cancellation\n22% of paid users cancelled their subscriptions.\nFind out why customers are leaving before deciding what changes to make."
+        "outcome": "A 5-page interactive dashboard showing 6.5% trial-to-paid conversion, where users drop off, what actions drive paid subscriptions, and how customers behave over time.",
+        "insightsAndRecommendations": "Onboarding Progress\nOnly 51% of users who start onboarding create a project.\nMake onboarding shorter and guide users directly toward creating their first project.\n\nTeam Engagement\nOnly 49% of users who create a project invite a teammate.\nEncourage users to invite a teammate immediately after creating their first project.\n\nTrial Conversion\nUsers who create a project and invite a teammate are much more likely to pay: 29% compared to less than 1% for other users.\nMake these two actions the main goals of the free trial.\n\nUser Drop-Off\nDrop-off after onboarding is similar across different channels and company sizes.\nFocus on improving the product experience for all users before targeting specific groups.\n\nCustomer Cancellation\n22% of paid users cancelled their subscriptions.\nFind out why customers are leaving before deciding what changes to make."
       }
     }
   ],
@@ -119,22 +122,25 @@
     "label": "Skills & Stack",
     "items": [
       { "name": "SQL" },
+      { "name": "PostgreSQL" },
       { "name": "Power BI" },
+      { "name": "DAX" },
       { "name": "Excel" },
       { "name": "Python" },
       { "name": "n8n" },
-      { "name": "Data Ingestion" },
       { "name": "Data Cleaning" },
       { "name": "Data Transformation" },
+      { "name": "Cohort Analysis" },
       { "name": "Data Visualization" },
-      { "name": "Automation" }
+      { "name": "Report Automation" }
     ]
   },
   "resume": {
-    "title": "About",
-    "subtitle": "I help retail and e-commerce businesses get a clear picture of what's happening in their business.\n\nWhen information is spread across different files, it's hard to see the full picture. Bringing everything together and preparing reports by hand takes time.\n\nI organize your data, build easy-to-read dashboards, and automate reports so you can find the information you need without digging through spreadsheets or preparing the same reports again and again.\n\nI start with what you need to know, then build a solution around your data and the tools you already use.",
+    "eyebrow": "ABOUT",
+    "title": "Clear data without spreadsheet chaos",
+    "subtitle": "I help retail and e-commerce teams organize scattered files, build clear dashboards, and automate recurring reports around the tools they already use.\n\nI start with what you need to know, then build reliable systems that save your team hours every week.",
     "fileLabel": "MOHAMED QORA.pdf",
-    "meta": "Data Analyst",
+    "meta": "DATA ANALYST",
     "previewButtonLabel": "Preview Resume",
     "url": "https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing",
     "summary": "I’m a Data Analyst with a background in accounting and business. I help turn messy data into clear information that businesses can use to make better decisions.\n\nI work with SQL (PostgreSQL), Excel, and Power BI to organize data, find useful patterns, and build clear reports and dashboards.\n\nMy portfolio includes marketing and product analytics projects, alongside my experience in Trust & Safety at Concentrix.",
@@ -143,8 +149,8 @@
       "Concentrix (Egypt) — Customer Service Advisor (Jun 2025 – Mar 2026): >95% CSAT across 700+ monthly inquiries."
     ],
     "highlights": [
-      "NovaCart: Marketing Analytics — 220,000+ e-commerce records, 1,195 campaigns; 323 low-budget campaigns at 3.26x ROAS.",
-      "TaskFlow: Product Analytics — 43,000+ events across 4,980 users; 49.4% onboarding drop-off identified."
+      "Sales Performance Analysis — $29.36M in sales across 28K orders and 18.4K+ customers; 3-page Power BI dashboard.",
+      "Funnel, Cohort & Retention Analysis — 4,980 signups tracked end-to-end; 6.5% trial-to-paid conversion mapped across 5 interactive pages."
     ]
   },
   "contact": {
@@ -152,13 +158,13 @@
     "description": "Open to remote full-time roles in Data Analytics / Analytics Engineering and targeted B2B automation contracts.",
     "links": [
       {
-        "label": "LinkedIn",
-        "href": "https://www.linkedin.com/in/mohamed-qora/",
+        "label": "Email Me",
+        "href": "mailto:mohamedanwarqora@gmail.com",
         "variant": "primary"
       },
       {
-        "label": "Email Me",
-        "href": "https://mail.google.com/mail/?view=cm&fs=1&to=mohamedanwarqora@gmail.com",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/mohamed-qora/",
         "variant": "secondary"
       },
       {

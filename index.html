@@ -3,63 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohamed Qora — Data Analyst &amp; Analytics Engineer</title>
+  <title>Mohamed Qora — Data Analyst</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       DESIGN SYSTEM & CSS VARIABLES
-       Palette: Deep Navy (#14213D) | Soft Linen (#F4F0E4)
-                Teal (#2AA6A0)      | Brick Red (#B84C3E)
+       DESIGN SYSTEM — WARM EDITORIAL ANALYTICS
+       Light: Alabaster (#FAF8F4) | Sandstone (#F2EFE8) | Slate Navy (#0F1B2D) | Ocean Teal (#0D9488)
+       Dark:  Deep Navy (#0B1220) | Surface (#142136)   | Cream (#F5F3EE)      | Bright Teal (#2DD4BF)
        ========================================================================== */
     :root {
       color-scheme: light;
-      --color-navy: #14213D; --color-teal: #2AA6A0; --color-brick: #B84C3E; --color-cream: #F4F0E4;
-      --bg-page: #F4F0E4; --bg-canvas: #F4F0E4;
-      --bg-surface: #FAF8F2; --bg-elevated: #FFFFFF; --bg-surface-elevated: #FFFFFF; --bg-subtle: #ECE7D8;
-      --border-subtle: #D8D1C1; --border-strong: #B8B0A0;
-      --text-primary: #14213D; --text-secondary: #3A475E; --text-muted: #5E6C84; --text-inverse: #F4F0E4;
-      --accent-primary: #2AA6A0; --accent-primary-hover: #218C87; --accent-text: #146E6A;
-      --accent-alert: #B84C3E; --accent-alert-hover: #9C3D31; --on-alert: #FFFFFF;
-      --accent-rgb: 42, 166, 160;
-      --status-success: #17705A; --status-success-bg: rgba(23,112,90,.12);
-      --status-warning: #855715; --status-warning-bg: rgba(133,87,21,.14);
-      --status-danger: #A33F32; --status-danger-bg: rgba(163,63,50,.12);
-      --accent-teal: #2AA6A0; --accent-teal-hover: #218C87; --accent-teal-soft: rgba(42,166,160,.12); --accent-teal-border: rgba(20,110,106,.38);
-      --accent-brick: #B84C3E; --accent-brick-hover: #9C3D31; --accent-brick-hover-dark: #84352C;
-      --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg-page: #FAF8F4;
+      --bg-subtle: #F2EFE8;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FAF8F4;
+      --header-bg: rgba(250, 248, 244, 0.88);
+      --border-subtle: #E4DFD4;
+      --border-strong: #CBC3B3;
+      --text-primary: #0F1B2D;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --btn-primary-bg: #0F1B2D;
+      --btn-primary-fg: #FFFFFF;
+      --btn-primary-hover: #1E2E47;
+      --accent: #0D9488;
+      --accent-hover: #0F766E;
+      --accent-soft: #E6F4F1;
+      --accent-border: rgba(13, 148, 136, 0.28);
+      --status-dot: #10B981;
+      --dot-grid: rgba(15, 27, 45, 0.08);
+      --cta-bg: #0F1B2D;
+      --cta-fg: #FFFFFF;
+      --cta-muted: #CBD5E1;
+      --cta-border: rgba(255, 255, 255, 0.16);
+      --cta-secondary-hover: rgba(255, 255, 255, 0.08);
+      --media-bg: #FFFFFF;
+      --overlay-bg: rgba(15, 27, 45, 0.64);
+      --shadow-card: 0 1px 2px rgba(15, 27, 45, 0.04);
+      --shadow-hover: 0 12px 28px -12px rgba(15, 27, 45, 0.14);
+      --shadow-float: 0 14px 34px -10px rgba(15, 27, 45, 0.18);
+      --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --chart-1: #14213D; --backdrop: rgba(0, 0, 0, 0.4);
-      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
-      --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
-      --container-read: 720px;
-      --container-max: 1200px; --radius-sm: 16px; --radius-md: 24px; --radius-lg: 40px; --radius-pill: 9999px;
-      --radius-card: 56px; --radius-btn: var(--radius-pill); --section-pad: 96px;
-      --shadow-overlay: 0 12px 32px -8px rgba(20,33,61,.16);
-      --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-text);
-      --overlay-bg: rgba(20,33,61,.58); --surface-tint: rgba(244,240,228,.88);
-      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1180px;
+      --radius-card: 16px;
+      --radius-media: 10px;
+      --radius-btn: 10px;
+      --radius-pill: 9999px;
+      --section-pad: 84px;
+      --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent);
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg-page: #0E1626; --bg-canvas: #0E1626;
-      --bg-surface: #14213D; --bg-elevated: #1B2B4E; --bg-surface-elevated: #1B2B4E; --bg-subtle: #111C33;
-      --border-subtle: #243452; --border-strong: #56709F;
-      --text-primary: #F4F0E4; --text-secondary: #CBD5E1; --text-muted: #8E9CB2; --text-inverse: #0E1626;
-      --accent-primary: #38BDB7; --accent-primary-hover: #52CEC8; --accent-text: #38BDB7;
-      --accent-alert: #D46A5C; --accent-alert-hover: #E07E71; --on-alert: #0E1626;
-      --accent-rgb: 56, 189, 183;
-      --status-success: #34B395; --status-success-bg: rgba(52,179,149,.16);
-      --status-warning: #E0A64B; --status-warning-bg: rgba(224,166,75,.16);
-      --status-danger: #E8897C; --status-danger-bg: rgba(232,137,124,.16);
-      --accent-teal: #38BDB7; --accent-teal-hover: #52CEC8; --accent-teal-soft: rgba(56,189,183,.16); --accent-teal-border: rgba(56,189,183,.48);
-      --accent-brick: #D46A5C; --accent-brick-hover: #E07E71; --accent-brick-hover-dark: #B84C3E;
-      --chart-1: #8FA8D6; --backdrop: rgba(0, 0, 0, 0.6);
-      --shadow-overlay: 0 16px 40px -10px rgba(0,0,0,.55);
-      --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-text);
-      --overlay-bg: rgba(0,0,0,.72); --surface-tint: rgba(14,22,38,.88);
+      --bg-page: #0B1220;
+      --bg-subtle: #101A2D;
+      --bg-surface: #142136;
+      --bg-elevated: #1A2A44;
+      --header-bg: rgba(11, 18, 32, 0.88);
+      --border-subtle: #23334C;
+      --border-strong: #3B5174;
+      --text-primary: #F5F3EE;
+      --text-secondary: #C3CEDE;
+      --text-muted: #8EA0B8;
+      --btn-primary-bg: #2DD4BF;
+      --btn-primary-fg: #0B1220;
+      --btn-primary-hover: #5EEAD4;
+      --accent: #2DD4BF;
+      --accent-hover: #5EEAD4;
+      --accent-soft: rgba(45, 212, 191, 0.13);
+      --accent-border: rgba(45, 212, 191, 0.34);
+      --status-dot: #34D399;
+      --dot-grid: rgba(245, 243, 238, 0.08);
+      --cta-bg: #142136;
+      --cta-fg: #F5F3EE;
+      --cta-muted: #B6C5DA;
+      --cta-border: #2B3E5E;
+      --cta-secondary-hover: rgba(255, 255, 255, 0.07);
+      --media-bg: #FFFFFF;
+      --overlay-bg: rgba(4, 8, 16, 0.78);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
+      --shadow-float: 0 18px 40px -12px rgba(0, 0, 0, 0.62);
     }
 
     *, *::before, *::after {
@@ -70,7 +98,7 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-page);
       color: var(--text-primary);
       font-family: var(--font-body);
       font-size: 16px;
@@ -79,26 +107,20 @@
     }
 
     body {
-      background-color: var(--bg-canvas);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
     }
-    :focus-visible { outline: none; box-shadow: var(--focus-ring); }
-    .theme-toggle { padding: 0 13px; font-size: .82rem; font-family: var(--font-body); }
-    .theme-toggle::before { content: "☾"; font-size: 1rem; }
-    [data-theme="dark"] .theme-toggle::before { content: "☀"; }
-    .site-header { background-color: var(--surface-tint); }
-    .cap-card, .case-card, .resume-toolbar, .footer-cta-card, .project-section-block { background: var(--bg-surface); }
-    .tech-strip, .site-footer, .services-section { background: var(--bg-subtle); }
 
-    main, header, footer {
-      position: relative;
-      z-index: 1;
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
     }
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
+    button { font-family: inherit; }
 
     .container {
       width: 100%;
@@ -112,71 +134,42 @@
     section {
       padding: var(--section-pad) 0;
       position: relative;
-      overflow: clip;
     }
 
     h1, h2, h3, h4 {
       font-family: var(--font-heading);
       color: var(--text-primary);
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
     }
 
     .mono { font-family: var(--font-mono); }
 
-    /* Decorative Geometric Shapes */
-    .deco-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-    .deco-layer::after {
-      content: "";
-      position: absolute;
-      inset-block-start: 8%;
-      inset-inline-end: 5%;
-      width: clamp(100px, 14vw, 170px);
-      aspect-ratio: 4 / 3;
-      background: url("images/color-dot-accents.svg") center / contain no-repeat;
-      opacity: .62;
-      pointer-events: none;
-    }
-    .hero .deco-layer::after,
-    .projects-section .deco-layer::after {
-      inset-inline-start: 5%;
-      inset-inline-end: auto;
-    }
-    .hero .deco-layer::after { inset-block-start: 14%; }
-    .services-section .deco-layer::after { inset-inline-end: 5%; }
-    .projects-section .deco-layer::after { inset-block-start: 10%; }
-    #resume .deco-layer::after { inset-inline-end: 5%; }
-    [data-theme="dark"] .deco-layer::after { opacity: .5; }
-
-    .shape { position: absolute; opacity: 0.48; }
-    .shape-circle { border-radius: 50%; }
-    .shape-circle--teal {
-      border: 1.5px solid var(--accent-teal-border);
-      background: radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb), 0.28), rgba(var(--accent-rgb), 0.08) 70%);
-    }
-    .shape-rect {
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(244, 240, 228, 0.14);
-      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.12), rgba(20, 33, 61, 0.05));
-    }
-    .shape-triangle {
-      width: 0; height: 0; border-style: solid; background: transparent;
-    }
-    .shape-triangle--teal {
-      border-width: 0 26px 46px 26px;
-      border-color: transparent transparent rgba(var(--accent-rgb), 0.26) transparent;
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: inline-block;
     }
 
-    /* Section Headers */
-    .section-header { max-width: 680px; margin-bottom: 52px; }
-    .section-title { font-size: clamp(1.9rem, 3.2vw, 2.5rem); font-weight: 700; margin-bottom: 14px; }
-    .section-subtitle { color: var(--text-primary); font-size: 1.05rem; }
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
 
     /* Buttons */
     .btn {
@@ -184,46 +177,57 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-btn);
       font-family: var(--font-heading);
-      height: 40px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
-      font-size: 14px;
-      line-height: 1;
+      font-size: 0.9rem;
       font-weight: 600;
+      line-height: 1;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background-color 150ms ease, border-color 150ms ease, transform 80ms ease, opacity 150ms ease;
       white-space: nowrap;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform 100ms ease, box-shadow var(--transition);
     }
     .btn:active:not(:disabled) { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary {
-      background-color: var(--text-primary);
-      color: var(--bg-page);
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
     }
-    .btn-primary:hover:not(:disabled) {
-      opacity: 0.92;
+    .btn-primary:hover {
+      background-color: var(--btn-primary-hover);
     }
     .btn-secondary {
-      background: transparent;
+      background-color: var(--bg-surface);
       color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
       border-color: var(--border-strong);
+      background-color: var(--bg-subtle);
     }
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--bg-subtle);
+    .btn-teal {
+      background-color: #0D9488;
+      color: #FFFFFF;
+      border-color: #0D9488;
     }
-    .btn-ghost { background: transparent; color: var(--accent-text); }
-    .btn-ghost:hover:not(:disabled) { background: rgba(42, 166, 160, 0.12); }
-    .btn-alert { background: var(--accent-alert); color: var(--on-alert); }
-    .btn-alert:hover:not(:disabled) { background: var(--accent-alert-hover); }
+    .btn-teal:hover {
+      background-color: #0F766E;
+      border-color: #0F766E;
+    }
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: var(--radius-btn);
+    }
 
     /* 1. Sticky Navigation */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(20, 33, 61, 0.92);
+      background-color: var(--header-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
@@ -232,16 +236,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 78px;
+      height: 72px;
       gap: 20px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
+      gap: 10px;
       font-family: var(--font-heading);
       font-weight: 800;
-      font-size: clamp(1.42rem, 2.2vw, 1.75rem);
-      letter-spacing: -0.03em;
+      font-size: 1.08rem;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background-color: var(--accent);
+      flex-shrink: 0;
     }
     .nav-links {
       display: flex;
@@ -250,516 +264,948 @@
       list-style: none;
     }
     .nav-links a {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      position: relative;
+      color: var(--text-secondary);
       transition: color var(--transition);
     }
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent-teal-hover), var(--accent-teal));
-      transition: width var(--transition);
+    .nav-links a:hover {
+      color: var(--text-primary);
     }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-cta { padding: 0 18px; font-size: 0.88rem; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-subtle);
+    }
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+
+    .nav-cta {
+      height: 40px;
+      padding: 0 18px;
+      font-size: 0.88rem;
+    }
     .mobile-toggle {
       display: none;
-      background: transparent;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-btn);
       border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
       color: var(--text-primary);
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    /* 2. Split Hero */
+    /* 2. Hero Section */
     .hero {
-      padding: 92px 0 84px;
-      position: relative;
-      background: radial-gradient(circle at 78% 45%, rgba(var(--accent-rgb), 0.22), transparent 52%);
+      padding: 72px 0 80px;
+      background-color: var(--bg-page);
+      overflow: clip;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--dot-grid) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      mask-image: radial-gradient(ellipse 75% 75% at 62% 48%, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 62% 48%, #000 18%, transparent 78%);
+      pointer-events: none;
+      z-index: 0;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
       gap: 56px;
       align-items: center;
     }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--status-dot);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
     .hero-title {
-      font-size: clamp(2.35rem, 4.6vw, 3.6rem);
+      font-size: clamp(2.4rem, 4.4vw, 3.65rem);
       font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
       margin-bottom: 20px;
-      line-height: 1.09;
     }
     .hero-title .highlight {
-      background: none;
+      color: var(--accent);
     }
     .hero-subtitle {
-      font-size: 1.1rem;
-      max-width: 560px;
-      margin-bottom: 34px;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      max-width: 540px;
+      margin-bottom: 30px;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
 
-    .hero-visual { display: flex; justify-content: center; position: relative; }
-    .hero-visual::before {
-      content: "";
-      position: absolute;
-      width: 340px; height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.36), rgba(var(--accent-rgb), 0.16) 55%, transparent 72%);
-      filter: blur(28px);
-      z-index: 0;
+    .proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0;
+    }
+    .proof-item {
+      padding: 4px 26px 4px 0;
+      margin-right: 26px;
+      border-right: 1px solid var(--border-subtle);
+    }
+    .proof-item:last-child {
+      padding-right: 0;
+      margin-right: 0;
+      border-right: none;
+    }
+    .proof-value {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .proof-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Portrait Card */
+    .hero-visual {
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+    }
+    .portrait-shell {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
     }
     .portrait-card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 4 / 5;
-      border-radius: var(--radius-card);
-      background: transparent;
-      border: 0;
-      padding: 0;
-      box-shadow: 0 24px 60px rgba(20, 33, 61, 0.32);
-      transition: transform var(--transition);
+      padding: 8px;
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      box-shadow: var(--shadow-hover);
     }
-    .portrait-card:hover { transform: translateY(-4px); }
     .portrait-frame {
       position: relative;
-      width: 100%; height: 100%;
-      border-radius: inherit;
+      width: 100%;
+      aspect-ratio: 10 / 10.6;
+      border-radius: 13px;
       overflow: hidden;
-      background-color: var(--bg-surface);
-      display: grid;
-      place-items: center;
+      background-color: #14213D;
     }
     .portrait-frame img {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 18%;
       position: relative;
       z-index: 2;
     }
     .portrait-fallback {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 10px; padding: 24px; text-align: center;
-      background:
-        radial-gradient(circle at 30% 20%, rgba(var(--accent-rgb), 0.38), transparent 60%),
-        radial-gradient(circle at 75% 80%, rgba(var(--accent-rgb), 0.32), transparent 65%),
-        var(--bg-surface);
+      position: absolute;
+      inset: 0;
       z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #F5F3EE;
+      background-color: #14213D;
     }
     .portrait-fallback-initials {
-      width: 84px; height: 84px; border-radius: 50%;
-      border: 1px solid var(--accent-teal-border);
-      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.42), rgba(var(--accent-rgb), 0.32));
-      display: grid; place-items: center;
-      font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      font-size: 1.5rem;
+      font-weight: 700;
     }
-    .portrait-fallback span { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
 
-    /* 3. Services */
+    .floating-kpi {
+      position: absolute;
+      left: -34px;
+      bottom: 24px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-float);
+    }
+    .kpi-spark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .kpi-spark svg {
+      width: 22px;
+      height: 22px;
+    }
+    .floating-kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .floating-kpi-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* 3. Services Section (3 equal columns, zero orphan card) */
     .services-section {
-      background:
-        radial-gradient(ellipse 700px 420px at 15% 20%, rgba(var(--accent-rgb), 0.22), transparent 65%),
-        radial-gradient(ellipse 640px 400px at 88% 85%, rgba(var(--accent-rgb), 0.18), transparent 65%),
-        linear-gradient(180deg, rgba(20, 33, 61, 0.68), rgba(20, 33, 61, 0.92));
+      background-color: var(--bg-subtle);
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
     }
-    .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
     .cap-card {
-      background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.22), rgba(20, 33, 61, 0.92) 52%, rgba(var(--accent-rgb), 0.16));
+      background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-card);
-      padding: 32px 28px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
       transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
     .cap-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent-teal-border);
-      box-shadow: 0 22px 48px rgba(20, 33, 61, 0.38), 0 0 32px rgba(var(--accent-rgb), 0.2);
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+    .cap-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .cap-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .cap-icon svg {
+      width: 20px;
+      height: 20px;
     }
     .cap-num {
-      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
-      color: var(--bg-surface);
-      background: linear-gradient(135deg, var(--accent-teal), var(--accent-teal-hover));
-      border: 1px solid var(--accent-teal-border);
-      display: inline-block; padding: 4px 10px; border-radius: var(--radius-sm); margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
-    .cap-title { font-size: 1.28rem; margin-bottom: 14px; }
-    .pas-block { display: grid; gap: 10px; }
-    .pas-item {
-      font-size: 0.94rem; padding-left: 14px;
-      border-left: 2px solid rgba(244, 240, 228, 0.22);
+    .cap-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
     }
-    .pas-item:last-child { border-left-color: var(--accent-teal-hover); }
+    .cap-copy {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .cap-stack {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
 
-    /* 4. Projects */
+    /* 4. Projects Section (Balanced 2-column grid, unclipped dashboards) */
     .projects-section {
-      background: radial-gradient(ellipse 820px 460px at 50% 12%, rgba(var(--accent-rgb), 0.18), transparent 70%);
+      background-color: var(--bg-page);
     }
-    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .cases-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .case-card {
-      background: linear-gradient(170deg, rgba(20, 33, 61, 0.92), rgba(20, 33, 61, 0.98));
+      background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-card);
       overflow: hidden;
-      display: flex; flex-direction: column;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
       transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
     .case-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent-teal-border);
-      box-shadow: 0 22px 48px rgba(20, 33, 61, 0.42), 0 0 32px rgba(var(--accent-rgb), 0.22);
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+    .case-media-wrap {
+      padding: 16px 16px 0;
     }
     .case-media {
-      position: relative; height: 184px;
-      border-bottom: 1px solid var(--border-subtle);
-      background:
-        linear-gradient(135deg, rgba(var(--accent-rgb), 0.36), rgba(20, 33, 61, 0.92) 55%, rgba(var(--accent-rgb), 0.34)),
-        var(--bg-surface-elevated);
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-media);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--media-bg);
+      padding: 6px;
       overflow: hidden;
     }
-    .case-media img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
-    .case-media-placeholder {
-      position: absolute; inset: 0; z-index: 1;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; padding: 16px; text-align: center;
-    }
-    .project-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
-      gap: 10px;
-    }
-    .project-gallery img {
+    .case-media img {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border: 1px solid var(--accent-teal-border);
-      border-radius: var(--radius-md);
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      position: relative;
+      z-index: 2;
+      border-radius: 5px;
     }
-    .case-media-placeholder .mono {
-      font-size: 0.76rem;
-      background: linear-gradient(135deg, var(--accent-teal-soft), rgba(var(--accent-rgb), 0.28));
-      border: 1px solid var(--accent-teal-border);
-      padding: 4px 10px; border-radius: 999px;
+    .case-media-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #64748B;
+      font-size: 0.78rem;
+      background-color: #F8FAFC;
     }
-    .case-media-placeholder span { font-size: 0.76rem; color: var(--text-muted); }
-
-    .case-body { padding: 24px; display: flex; flex-direction: column; flex: 1; gap: 14px; }
-    .case-title { font-size: 1.24rem; font-weight: 700; }
-    .case-summary { font-size: 0.94rem; }
+    .case-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+    .case-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .case-summary {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.56;
+      display: grid;
+      gap: 5px;
+    }
+    .case-summary strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
     .impact-box {
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--accent-teal-border);
-      border-radius: var(--radius-md); padding: 12px 14px; margin-top: 2px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-media);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      margin-top: auto;
+    }
+    .impact-value {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
     }
     .impact-label {
-      font-family: var(--font-mono); font-size: 0.7rem;
-      text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.88; margin-bottom: 4px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
-    .impact-value { font-family: var(--font-heading); font-size: 0.98rem; font-weight: 700; }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
     .case-tag {
-      font-family: var(--font-mono); font-size: 0.72rem;
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--accent-teal-border);
-      padding: 3px 8px; border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
     }
-    .case-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 6px; align-self: flex-start;
+    .case-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 4px;
     }
-    @media (max-width: 767px), (pointer: coarse) {
-      .btn { min-height: 44px; }
+    .case-link-btn {
+      height: 40px;
+      padding: 0 16px;
+      font-size: 0.86rem;
+    }
+    .case-gh-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color var(--transition);
+    }
+    .case-gh-link:hover {
+      color: var(--accent);
     }
 
-    /* 5. Tech Stack / Skills Strip */
+    /* 5. Grouped Skills & Stack Band */
     .tech-strip {
-      padding: 28px 0 36px;
+      padding: 40px 0;
+      background-color: var(--bg-subtle);
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
     }
-    .tech-strip-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px;
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
     }
-    .tech-label {
-      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em;
+    .skills-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
-    .tech-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .tech-badge {
-      font-family: var(--font-mono); font-size: 0.8rem;
-      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text-primary);
+      background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      padding: 6px 12px; border-radius: var(--radius-pill);
-      transition: background-color var(--transition), border-color var(--transition);
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: border-color var(--transition), color var(--transition);
     }
-    .tech-badge:hover { background-color: var(--accent-teal-soft); border-color: var(--accent-teal); color: var(--accent-text); }
+    .tech-badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tech-badge svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
 
-    /* 6. Resume Section */
-    .resume-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 26px 28px;
-      background: linear-gradient(125deg, rgba(var(--accent-rgb), 0.28), rgba(20, 33, 61, 0.96) 52%, rgba(var(--accent-rgb), 0.24));
-      border: 1px solid var(--accent-teal-border);
+    /* 6. About & Resume Section */
+    .about-section {
+      background-color: var(--bg-page);
+      padding: 76px 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .about-title {
+      font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .about-copy {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      white-space: pre-line;
+      max-width: 560px;
+    }
+    .resume-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-card);
-      box-shadow: 0 18px 42px rgba(20, 33, 61, 0.28);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
-    .resume-toolbar-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .resume-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .pdf-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: rgba(220, 38, 38, 0.08);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+      color: #DC2626;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .pdf-badge {
+      background-color: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.3);
+      color: #F87171;
+    }
+    .pdf-badge svg {
+      width: 22px;
+      height: 22px;
+    }
+    .resume-file-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+    }
+    .resume-file-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .resume-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    /* Modals */
+    /* 7. Dark Navy Contact CTA & Minimal Footer */
+    .site-footer {
+      background-color: var(--bg-page);
+      padding: 12px 0 36px;
+    }
+    .footer-cta-card {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--cta-bg);
+      color: var(--cta-fg);
+      border: 1px solid var(--cta-border);
+      border-radius: 20px;
+      padding: 46px 48px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-hover);
+    }
+    .footer-cta-card::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      top: -160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.34), rgba(13, 148, 136, 0.08) 48%, transparent 72%);
+      pointer-events: none;
+    }
+    .footer-cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+    .footer-cta-card h2 {
+      color: var(--cta-fg);
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .footer-cta-card p {
+      color: var(--cta-muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-links .btn-secondary {
+      background-color: transparent;
+      color: var(--cta-fg);
+      border-color: var(--cta-border);
+    }
+    .footer-links .btn-secondary:hover {
+      background-color: var(--cta-secondary-hover);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Modals & Lightbox */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 200;
-      background-color: rgba(20, 33, 61, 0.84);
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--overlay-bg);
       backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-dialog {
-      width: 100%; max-width: 780px; max-height: 88vh;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
       background-color: var(--bg-surface);
-      border: 1px solid var(--accent-teal-border);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-card);
-      display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: 0 28px 64px rgba(20, 33, 61, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-float);
     }
-    .modal-dialog--wide { max-width: 920px; }
+    .modal-dialog--wide { max-width: 940px; }
     .modal-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 18px 24px; border-bottom: 1px solid var(--border-subtle);
-      background-color: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
     }
     .modal-body {
-      padding: 24px; overflow-y: auto; display: grid; gap: 18px;
+      padding: 24px;
+      overflow-y: auto;
+      display: grid;
+      gap: 16px;
     }
     .modal-close {
-      background: rgba(var(--accent-rgb), 0.16);
-      border: 1px solid #B84C3E;
-      color: #B84C3E;
-      border-radius: var(--radius-sm);
       width: 36px;
       height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1.3rem;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 700;
-      line-height: 1;
-      transition: background-color var(--transition), color var(--transition), transform var(--transition);
+      transition: background-color var(--transition), border-color var(--transition);
     }
     .modal-close:hover {
-      background-color: var(--accent-brick-hover);
-      border-color: #B84C3E;
-      color: #FFFFFF;
-      transform: scale(1.05);
+      border-color: var(--border-strong);
+      background-color: var(--bg-page);
     }
-
-    .cap-list { list-style: none; display: grid; gap: 8px; }
-    .cap-list li {
-      font-size: 0.92rem; padding-left: 16px; position: relative;
-    }
-    .cap-list li::before {
-      content: "→"; position: absolute; left: 0;
-      color: var(--accent-teal-hover); font-family: var(--font-mono);
-    }
-
-    /* Read-Only Project Case Study Sections */
     .project-section-block {
-      background: rgba(20, 33, 61, 0.65);
+      background-color: var(--bg-page);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       padding: 16px 18px;
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
     .project-section-label {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-text);
+      color: var(--accent);
     }
     .project-read-text {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--text-primary);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      white-space: pre-line;
     }
     .snapshot-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: 14px;
-    }
-    .snapshot-gallery img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--accent-teal-border);
-      background-color: var(--bg-canvas);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 12px;
     }
     .snapshot-image-button {
-      padding: 0;
-      border: 0;
-      background: none;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: #FFFFFF;
       cursor: zoom-in;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .snapshot-image-button:hover,
+    .snapshot-image-button:focus-visible {
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
     .snapshot-image-button img {
-      transition: transform var(--transition), border-color var(--transition);
-    }
-    .snapshot-image-button:hover img,
-    .snapshot-image-button:focus-visible img {
-      border-color: var(--accent-text);
-      transform: scale(1.02);
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      border-radius: 5px;
     }
     .image-lightbox {
-      position: fixed; inset: 0; z-index: 300;
-      display: none; align-items: center; justify-content: center;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
       padding: 64px 24px 24px;
-      background: rgba(20, 33, 61, 0.92);
+      background-color: rgba(11, 18, 32, 0.92);
     }
     .image-lightbox.open { display: flex; }
     .image-lightbox img {
-      max-width: 100%; max-height: 100%;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      padding: 8px;
     }
     .image-lightbox-close {
-      position: absolute; top: 20px; right: 24px;
-      width: 44px; height: 44px;
-      border: 1px solid #B84C3E; border-radius: var(--radius-sm);
-      background: rgba(var(--accent-rgb), 0.2);
-      color: #B84C3E;
-      font-size: 1.8rem; font-weight: 700; line-height: 1;
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.6rem;
+      line-height: 1;
       cursor: pointer;
     }
-    .image-lightbox-close:hover,
-    .image-lightbox-close:focus-visible {
-      background: var(--accent-brick-hover);
-      color: #FFFFFF;
+    .image-lightbox-close:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    .cap-list { list-style: none; display: grid; gap: 8px; }
+    .cap-list li {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      padding-left: 16px;
+      position: relative;
+    }
+    .cap-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
     }
 
-    /* 7. Footer */
-    .site-footer {
-      padding: 84px 0 42px;
-      background:
-        radial-gradient(ellipse 900px 420px at 50% 0%, rgba(var(--accent-rgb), 0.34), transparent 65%),
-        radial-gradient(ellipse 700px 360px at 88% 35%, rgba(var(--accent-rgb), 0.24), transparent 65%),
-        #14213D;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .footer-cta-card {
-      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.28), rgba(20, 33, 61, 0.94) 50%, rgba(var(--accent-rgb), 0.24));
-      border: 1px solid var(--accent-teal-border);
-      border-radius: var(--radius-card); padding: 48px 36px; text-align: center; margin-bottom: 48px;
-      box-shadow: 0 24px 56px rgba(20, 33, 61, 0.35);
-    }
-    .footer-cta-card h2 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 14px; }
-    .footer-cta-card p { max-width: 580px; margin: 0 auto 28px; }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .footer-bottom {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; font-size: 0.85rem; padding-top: 24px; border-top: 1px solid var(--border-subtle);
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      .hero-visual {
+        justify-content: flex-start;
+      }
+      .floating-kpi {
+        left: 16px;
+        bottom: 16px;
+      }
+      .cap-grid,
+      .cases-grid,
+      .cases-grid--three,
+      .skills-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* Keep the editorial palette legible across the portfolio's large surfaces. */
-    .site-header { background-color: var(--surface-tint); }
-    .services-section { background: var(--bg-subtle); }
-    .cap-card, .case-card { background: var(--bg-surface); }
-    .hero, .projects-section { background: var(--bg-page); }
-    .tech-strip { background: var(--bg-surface); }
-    .tech-badge { background: var(--bg-subtle); }
-    .resume-toolbar, .footer-cta-card, .modal-dialog { background: var(--bg-surface); }
-    .site-footer, .project-section-block, .modal-header { background: var(--bg-subtle); }
-    .impact-box, .case-tag { background-color: var(--bg-subtle); }
-    .case-media { background: var(--bg-elevated); }
-    .modal-backdrop, .image-lightbox { background: var(--overlay-bg); }
-    .modal-close, .image-lightbox-close { background: var(--status-danger-bg); border-color: var(--accent-alert); color: var(--accent-alert); }
-    .modal-close:hover, .image-lightbox-close:hover, .image-lightbox-close:focus-visible { background: var(--accent-alert-hover); border-color: var(--accent-alert-hover); color: var(--on-alert); }
-    .project-section-label { color: var(--accent-text); }
-    .modal-dialog { box-shadow: var(--shadow-overlay); }
-    .section-subtitle { color: var(--text-secondary); }
-    .theme-toggle { display: inline-flex; align-items: center; gap: 8px; }
-
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-visual { order: -1; }
-      .portrait-card { max-width: 300px; }
-      .cases-grid, .cap-grid { grid-template-columns: 1fr; }
-    }
     @media (max-width: 720px) {
-      :root { --section-pad: 68px; }
-      .mobile-toggle { display: inline-flex; }
+      :root { --section-pad: 60px; }
+      .hero { padding: 48px 0 60px; }
+      .mobile-toggle { display: inline-flex; align-items: center; }
+      .nav-cta { display: none; }
       .nav-links {
-        position: absolute; top: 78px; left: 0; right: 0;
-        background-color: var(--bg-canvas);
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-page);
         border-bottom: 1px solid var(--border-subtle);
-        flex-direction: column; padding: 20px 24px 26px; gap: 18px; display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 24px 24px;
+        gap: 16px;
+        display: none;
       }
       .nav-links.open { display: flex; }
-      .nav-cta { display: none; }
-      .footer-cta-card { padding: 36px 22px; }
-      .deco-layer { opacity: 0.65; }
+      .proof-strip {
+        gap: 16px;
+      }
+      .proof-item {
+        border-right: none;
+        padding-right: 0;
+        margin-right: 0;
+        min-width: 120px;
+      }
+      .portrait-shell {
+        max-width: 340px;
+      }
+      .footer-cta-card {
+        padding: 32px 24px;
+      }
+      .btn { min-height: 44px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Sticky Navigation Bar -->
+  <!-- 1. Sticky Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top" class="brand" id="brandName">Mohamed Qora</a>
+      <a href="#top" class="brand" id="brandName">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span id="brandText">Mohamed Qora</span>
+      </a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#services">Services</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#resume">Resume</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <a href="#contact" class="btn btn-primary nav-cta" id="navCta">Work With Me</a>
-
-      <button class="btn btn-secondary theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
-
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
-        Menu
-      </button>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary nav-cta" id="navCta">Work With Me</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- 2. Split Hero Section -->
+    <!-- 2. Hero Section -->
     <section class="hero">
-      <div class="deco-layer" aria-hidden="true">
-        <div class="shape shape-circle shape-circle--teal" style="width: 190px; height: 190px; top: -48px; left: -62px;"></div>
-        <div class="shape shape-rect" style="width: 120px; height: 64px; top: 18%; left: 42%; transform: rotate(-12deg);"></div>
-        <div class="shape shape-triangle shape-triangle--teal" style="bottom: 10%; left: 10%; transform: rotate(18deg);"></div>
-        <div class="shape shape-circle shape-circle--teal" style="width: 96px; height: 96px; bottom: 14%; right: 6%;"></div>
-      </div>
-
       <div class="container hero-grid">
         <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to remote roles &amp; B2B contracts</span>
+          </div>
+
           <h1 class="hero-title" id="heroTitle">
-            Turning messy business data into <span class="highlight">automated systems</span> &amp; clear decisions.
+            Messy data? I turn it into <span class="highlight">clear decisions.</span>
           </h1>
 
           <p class="hero-subtitle" id="heroSubtitle">
-            Data Analyst &amp; Analytics Engineer with an Accounting &amp; Business background, building reliable SQL data warehouses, executive Power BI dashboards, and AI-powered workflow automations that eliminate manual reporting.
+            I clean scattered store data, build executive Power BI dashboards, and automate weekly reports for e-commerce and retail teams.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary" id="heroPrimaryCta">Explore Projects</a>
+            <a href="#projects" class="btn btn-primary" id="heroPrimaryCta">
+              <span id="heroPrimaryCtaText">View Projects</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
             <a
               href="https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing"
               target="_blank"
@@ -768,41 +1214,65 @@
               id="heroPreviewResume"
             >Preview Resume</a>
           </div>
+
+          <div class="proof-strip" aria-label="Portfolio impact highlights">
+            <div class="proof-item">
+              <div class="proof-value">$29.36M</div>
+              <div class="proof-label">Sales Analyzed</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-value">6.5%</div>
+              <div class="proof-label">Trial-to-Paid Mapped</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-value">8 Pages</div>
+              <div class="proof-label">Interactive Dashboards</div>
+            </div>
+          </div>
         </div>
 
         <div class="hero-visual">
-          <div class="portrait-card">
-            <div class="portrait-frame">
-              <div class="portrait-fallback">
-                <div class="portrait-fallback-initials" id="heroInitials">MQ</div>
-                <strong id="heroFallbackName">Mohamed Qora</strong>
-                <span>/images/prof-image.webp</span>
+          <div class="portrait-shell">
+            <div class="portrait-card">
+              <div class="portrait-frame">
+                <div class="portrait-fallback">
+                  <div class="portrait-fallback-initials" id="heroInitials">MQ</div>
+                  <strong id="heroFallbackName">Mohamed Qora</strong>
+                </div>
+                <img
+                  id="heroProfileImg"
+                  src="/images/Cinematic Navy Suit Headshot.png"
+                  alt="Mohamed Qora Portrait"
+                  onerror="this.style.display='none'"
+                />
               </div>
-              <img
-                id="heroProfileImg"
-                src="/images/prof-image.webp"
-                alt="Mohamed Qora Portrait"
-                onerror="this.style.display='none'"
-              />
+            </div>
+
+            <div class="floating-kpi" aria-hidden="true">
+              <div class="kpi-spark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                  <polyline points="16 7 22 7 22 13"/>
+                </svg>
+              </div>
+              <div>
+                <div class="floating-kpi-value">$29.36M</div>
+                <div class="floating-kpi-label">Revenue Analyzed</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Services -->
+    <!-- 3. Services (3 equal columns) -->
     <section id="services" class="services-section">
-      <div class="deco-layer" aria-hidden="true">
-        <div class="shape shape-rect" style="width: 170px; height: 84px; top: 6%; right: -34px; transform: rotate(14deg);"></div>
-        <div class="shape shape-circle shape-circle--teal" style="width: 130px; height: 130px; bottom: 8%; left: -42px;"></div>
-        <div class="shape shape-triangle shape-triangle--teal" style="top: 14%; right: 16%; transform: rotate(-22deg);"></div>
-      </div>
-
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title" id="servicesTitle">Services</h2>
+          <span class="eyebrow" id="servicesEyebrow">SERVICES</span>
+          <h2 class="section-title" id="servicesTitle">How I help e-commerce teams</h2>
           <p class="section-subtitle" id="servicesSubtitle">
-            Structured data foundations paired with practical automation so your team makes decisions from trusted numbers.
+            Turn scattered spreadsheets into reliable numbers your team trusts.
           </p>
         </div>
 
@@ -810,19 +1280,14 @@
       </div>
     </section>
 
-    <!-- 4. Featured Projects -->
+    <!-- 4. Featured Projects (Balanced 2-column grid) -->
     <section id="projects" class="projects-section">
-      <div class="deco-layer" aria-hidden="true">
-        <div class="shape shape-circle shape-circle--teal" style="width: 150px; height: 150px; top: 5%; left: 52%;"></div>
-        <div class="shape shape-triangle shape-triangle--teal" style="bottom: 6%; right: 8%; transform: rotate(-14deg);"></div>
-        <div class="shape shape-rect" style="width: 110px; height: 110px; bottom: 18%; left: -36px; transform: rotate(24deg);"></div>
-      </div>
-
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title" id="projectsTitle">Featured Projects</h2>
+          <span class="eyebrow" id="projectsEyebrow">FEATURED PROJECTS</span>
+          <h2 class="section-title" id="projectsTitle">Proof of work</h2>
           <p class="section-subtitle" id="projectsSubtitle">
-            End-to-end analytics engineering and automation systems designed for accuracy, speed, and measurable business ROI.
+            Real analytics builds turning messy business data into clear decisions.
           </p>
         </div>
 
@@ -830,65 +1295,93 @@
       </div>
     </section>
 
-    <!-- 5. Skills / Tech Stack Strip -->
+    <!-- 5. Grouped Skills & Stack Strip -->
     <div class="tech-strip">
-      <div class="container tech-strip-inner">
-        <span class="tech-label" id="skillsLabel">Skills &amp; Stack</span>
-        <div class="tech-badges" id="skillsBadges"></div>
+      <div class="container skills-grid">
+        <div>
+          <div class="skills-group-label">Tools &amp; Platforms</div>
+          <div class="tech-badges" id="toolsBadges"></div>
+        </div>
+        <div>
+          <div class="skills-group-label">Core Capabilities</div>
+          <div class="tech-badges" id="capabilitiesBadges"></div>
+        </div>
       </div>
     </div>
 
-    <!-- 6. Resume Preview -->
-    <section id="resume">
-      <div class="deco-layer" aria-hidden="true">
-        <div class="shape shape-rect" style="width: 140px; height: 56px; top: 18%; left: 6%; transform: rotate(-8deg);"></div>
-        <div class="shape shape-circle shape-circle--teal" style="width: 112px; height: 112px; bottom: 12%; right: 5%;"></div>
-        <div class="shape shape-triangle shape-triangle--teal" style="top: 12%; right: 24%; transform: rotate(32deg);"></div>
-      </div>
-
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="resumeTitle">Resume</h2>
-          <p class="section-subtitle" id="resumeSubtitle">
-            Open the hosted Google Drive resume directly in a new tab.
+    <!-- 6. About & Resume -->
+    <section id="about" class="about-section">
+      <span id="resume" aria-hidden="true" style="position:relative; top:-96px; display:block;"></span>
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow" id="resumeEyebrow">ABOUT</span>
+          <h2 class="about-title" id="resumeTitle">Clear data without spreadsheet chaos</h2>
+          <p class="about-copy" id="resumeSubtitle">
+            I help retail and e-commerce teams organize scattered files, build clear dashboards, and automate recurring reports around the tools they already use.
           </p>
         </div>
 
-        <div class="resume-toolbar">
-          <div>
-            <strong id="resumeFileLabel">MOHAMED QORA.pdf</strong>
-            <div class="mono" id="resumeMeta" style="font-size: 0.78rem; color: var(--text-primary); opacity: 0.85;">
-              Data Analyst &amp; Analytics Engineer &bull; Giza, Egypt (Open to Remote)
+        <div class="resume-card">
+          <div class="resume-card-top">
+            <div class="pdf-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <strong class="resume-file-name" id="resumeFileLabel">MOHAMED QORA.pdf</strong>
+              <span class="resume-file-meta" id="resumeMeta">DATA ANALYST</span>
             </div>
           </div>
-          <div class="resume-toolbar-actions">
+
+          <div class="resume-card-actions">
             <a
               href="https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-secondary"
               id="resumePreviewLink"
             >Preview Resume</a>
+            <a
+              href="https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-icon"
+              id="resumeOpenIcon"
+              aria-label="Open resume in new tab"
+              title="Open resume"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 7. Conversion Footer -->
+  <!-- 7. Dark Navy Contact CTA & Minimal Footer -->
   <footer id="contact" class="site-footer">
     <div class="container">
       <div class="footer-cta-card">
-        <h2 id="contactHeadline">Let&rsquo;s build data systems your team can trust.</h2>
-        <p id="contactDescription">
-          Open to <strong>remote full-time roles</strong> in Data Analytics / Analytics Engineering and targeted <strong>B2B automation contracts</strong>.
-        </p>
-        <div class="footer-links" id="contactLinks"></div>
+        <div class="footer-cta-inner">
+          <h2 id="contactHeadline">Let&rsquo;s build data systems your team can trust.</h2>
+          <p id="contactDescription">
+            Open to remote full-time roles in Data Analytics / Analytics Engineering and targeted B2B automation contracts.
+          </p>
+          <div class="footer-links" id="contactLinks"></div>
+        </div>
       </div>
 
       <div class="footer-bottom">
         <span id="footerCopyright">&copy; 2026 Mohamed Qora</span>
-        <span class="mono" id="footerBuiltBy">Built with semantic HTML &amp; pure vanilla CSS</span>
+        <span class="mono" id="footerBuiltBy">DATA ANALYST &middot; EGYPT / REMOTE</span>
       </div>
     </div>
   </footer>
@@ -940,12 +1433,13 @@
     </div>
   </div>
 
+  <!-- Image Lightbox -->
   <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Image preview">
     <button type="button" class="image-lightbox-close" id="closeImageLightbox" aria-label="Close image preview">&times;</button>
     <img id="lightboxImage" alt="" />
   </div>
 
-  <!-- Read-Only Resume Preview Modal (kept for optional JS/accessibility compatibility) -->
+  <!-- Read-Only Resume Preview Modal (kept for compatibility) -->
   <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -955,7 +1449,7 @@
       <div class="modal-body">
         <div>
           <h4 style="margin-bottom: 6px;">Summary</h4>
-          <p id="resumeModalSummary" style="font-size: 0.94rem;"></p>
+          <p id="resumeModalSummary" style="font-size: 0.94rem; color: var(--text-secondary); white-space: pre-line;"></p>
         </div>
         <div>
           <h4 style="margin-bottom: 6px;">Experience</h4>
@@ -983,171 +1477,84 @@
   {
     "site": {
       "brand": "Mohamed Qora",
-      "title": "Mohamed Qora — Data Analyst & Analytics Engineer",
+      "title": "Mohamed Qora — Data Analyst",
       "copyright": "© 2026 Mohamed Qora",
-      "builtBy": "Built with semantic HTML & pure vanilla CSS"
+      "builtBy": "DATA ANALYST · EGYPT / REMOTE"
     },
     "hero": {
-      "headlinePrefix": "Turning messy business data into",
-      "headlineHighlight": "automated systems",
-      "headlineSuffix": "& clear decisions.",
-      "subtitle": "Data Analyst & Analytics Engineer with an Accounting & Business background, building reliable SQL data warehouses, executive Power BI dashboards, and AI-powered workflow automations that eliminate manual reporting.",
-      "profileImage": "/images/prof-image.webp",
+      "headlinePrefix": "Messy data? I turn it into",
+      "headlineHighlight": "clear decisions.",
+      "headlineSuffix": "",
+      "subtitle": "I clean scattered store data, build executive Power BI dashboards, and automate weekly reports for e-commerce and retail teams.",
+      "profileImage": "/images/Cinematic Navy Suit Headshot.png",
       "profileAlt": "Mohamed Qora Portrait",
       "initials": "MQ",
-      "primaryCtaLabel": "Explore Projects",
+      "primaryCtaLabel": "View Projects",
       "primaryCtaHref": "#projects",
       "secondaryCtaLabel": "Preview Resume",
       "ctaButtonLabel": "Work With Me"
     },
     "services": {
-      "title": "Services",
-      "subtitle": "Structured data foundations paired with practical automation so your team makes decisions from trusted numbers.",
+      "eyebrow": "SERVICES",
+      "title": "How I help e-commerce teams",
+      "subtitle": "Turn scattered spreadsheets into reliable numbers your team trusts.",
       "items": [
         {
           "number": "01",
-          "title": "BI & Executive Dashboards",
-          "problem": "Your revenue, marketing, and operations numbers live in disconnected spreadsheets.",
-          "agitation": "Every weekly meeting turns into a debate over whose report is right—costing you days of slow, reactive decisions.",
-          "solution": "Decision-ready Power BI dashboards built on clean star schemas and fast DAX measures with automated refreshes."
+          "title": "Data Cleaning & Preparation",
+          "solution": "Turn messy, scattered store files into structured, reliable datasets ready for analysis."
         },
         {
           "number": "02",
-          "title": "Data Warehousing & Modeling",
-          "problem": "Raw CRM, ERP, and CSV exports pile up with no consistent structure or history.",
-          "agitation": "Reporting breaks every time a column changes, forcing your team to rebuild fragile queries from scratch.",
-          "solution": "A scalable Medallion-architecture PostgreSQL warehouse with tested, modular SQL models that stay reliable as you grow."
+          "title": "Executive Dashboards",
+          "solution": "One clear Power BI view for sales, products, and customers without jumping between tabs."
         },
         {
           "number": "03",
-          "title": "AI & Workflow Automation",
-          "problem": "Your team still copies data between tools, updates trackers manually, and digs through PDFs for answers.",
-          "agitation": "Repetitive busywork burns hours every week and slows down follow-ups, insights, and execution.",
-          "solution": "End-to-end n8n automations, API syncs, and AI agents with RAG search that deliver instant answers and automated alerts."
-        },
-        {
-          "number": "04",
-          "title": "Data Cleaning & Preparation",
-          "problem": "Duplicate records, missing fields, and mismatched formats silently corrupt your datasets.",
-          "agitation": "Even the best dashboard fails when it runs on dirty data—leading to wasted ad spend and flawed forecasts.",
-          "solution": "Repeatable Python (Pandas) and Excel/Power Query cleaning pipelines that turn noisy files into audit-ready tables."
+          "title": "Automated Reports",
+          "solution": "Replace hours of weekly manual reporting with hands-free workflows and fewer errors."
         }
       ]
     },
     "projectsSection": {
-      "title": "Featured Projects",
-      "subtitle": "End-to-end analytics engineering and automation systems designed for accuracy, speed, and measurable business ROI.",
-      "ctaLabel": "Show Project"
+      "eyebrow": "FEATURED PROJECTS",
+      "title": "Proof of work",
+      "subtitle": "Real analytics builds turning messy business data into clear decisions.",
+      "ctaLabel": "View Case Study"
     },
-    "projects": [
-      {
-        "id": "novacart",
-        "title": "NovaCart: Marketing Analytics",
-        "cardImage": "/images/project-novacart.jpg",
-        "gallery": [],
-        "cardImageAlt": "NovaCart Marketing Analytics preview",
-        "summaryProblem": "Unclear budget allocation across 1,195 e-commerce marketing campaigns and 220,000+ records.",
-        "summarySolution": "Cleaned and modeled data in PostgreSQL and built a Power BI dashboard comparing ROAS across spend tiers.",
-        "impactLabel": "Impact KPI",
-        "impactValue": "323 low-budget campaigns at 3.26x ROAS vs. 3.05x",
-        "tags": ["PostgreSQL", "Power BI", "Data Cleaning", "ROAS"],
-        "caseStudy": {
-          "context": "E-commerce marketing budget review across 220,000+ transaction and campaign records.",
-          "snapshotImage": "/images/project-novacart.jpg",
-          "snapshotImages": [],
-          "snapshotCaption": "Campaign ROAS segmentation across spend tiers in Power BI.",
-          "techStack": "PostgreSQL, Power BI, Data Cleaning, Data Transformation, Data Visualization",
-          "coreBusinessProblem": "Marketing spend across 1,195 campaigns lacked clear ROAS visibility, risking over-allocation to high-spend campaigns.",
-          "approach": "Cleaned formatting errors, handled missing revenue, removed invalid entries in PostgreSQL, and grouped campaigns by spend and ROAS in Power BI.",
-          "outcome": "Identified 323 low-budget campaigns achieving 3.26x ROAS compared to 3.05x on higher-budget campaigns.",
-          "insightsAndRecommendations": "Reallocate incremental budget toward proven low-spend cohorts while auditing high-spend campaigns for creative fatigue."
-        }
-      },
-      {
-        "id": "taskflow",
-        "title": "TaskFlow: Product Analytics",
-        "cardImage": "/images/project-taskflow.jpg",
-        "gallery": [],
-        "cardImageAlt": "TaskFlow Product Analytics preview",
-        "summaryProblem": "High free-trial drop-off across 4,980 users and 43,000+ product events.",
-        "summarySolution": "Built SQL funnel & retention queries plus a 5-page Power BI dashboard diagnosing onboarding friction.",
-        "impactLabel": "Impact KPI",
-        "impactValue": "49.4% drop-off before first project identified",
-        "tags": ["SQL", "Power BI", "Cohort Retention", "Funnel"],
-        "caseStudy": {
-          "context": "Self-serve SaaS onboarding analysis covering 43,000+ user events across 4,980 users.",
-          "snapshotImage": "/images/project-taskflow.jpg",
-          "snapshotImages": [],
-          "snapshotCaption": "Multi-step activation funnel and weekly cohort retention views.",
-          "techStack": "SQL, PostgreSQL, Power BI, Data Visualization, Funnel & Cohort Analysis",
-          "coreBusinessProblem": "Free-trial signups were not converting into active accounts, with unclear drop-off points.",
-          "approach": "Modeled event funnels and retention cohorts in SQL and built a 5-page Power BI dashboard segmented by user type.",
-          "outcome": "Pinpointed a 49.4% drop-off before users created their first project across all segments.",
-          "insightsAndRecommendations": "Simplify initial workspace setup and test guided first-project templates to lift activation."
-        }
-      },
-      {
-        "id": "automation",
-        "title": "Automated Analytics & n8n Workflows",
-        "cardImage": "/images/project-warehouse.jpg",
-        "gallery": [],
-        "cardImageAlt": "Automated AI Analytics & Warehouse preview",
-        "summaryProblem": "Manual reporting, scattered exports, and slow retrieval of operational documentation.",
-        "summarySolution": "Orchestrated ingestion, transformation, and automated reporting workflows using SQL, Python, and n8n.",
-        "impactLabel": "Impact KPI",
-        "impactValue": "Repeatable ingestion & automated QA alerts",
-        "tags": ["n8n", "Python", "Automation", "SQL"],
-        "caseStudy": {
-          "context": "Operational reporting and documentation retrieval across recurring business workflows.",
-          "snapshotImage": "/images/project-warehouse.jpg",
-          "snapshotImages": [],
-          "snapshotCaption": "Automated ingestion, validation, and alert routing pipeline.",
-          "techStack": "n8n, Python, SQL, Excel, Data Ingestion, Data Cleaning, Automation",
-          "coreBusinessProblem": "Manual exports, repetitive spreadsheet updates, and slow document lookups delayed weekly decisions.",
-          "approach": "Designed repeatable ingestion and cleaning scripts paired with n8n automations for scheduled syncs and QA alerts.",
-          "outcome": "Reduced manual reporting handoffs and standardized data quality checks before dashboard refresh.",
-          "insightsAndRecommendations": "Expand automated anomaly alerts to revenue and SLA thresholds so exceptions are caught before reviews."
-        }
-      }
-    ],
+    "projects": [],
     "skills": {
       "label": "Skills & Stack",
       "items": [
         { "name": "SQL" },
+        { "name": "PostgreSQL" },
         { "name": "Power BI" },
+        { "name": "DAX" },
         { "name": "Excel" },
         { "name": "Python" },
         { "name": "n8n" },
-        { "name": "Data Ingestion" },
         { "name": "Data Cleaning" },
         { "name": "Data Transformation" },
+        { "name": "Cohort Analysis" },
         { "name": "Data Visualization" },
-        { "name": "Automation" }
+        { "name": "Report Automation" }
       ]
     },
     "resume": {
-      "title": "Resume",
-      "subtitle": "Open the hosted Google Drive resume directly in a new tab.",
+      "eyebrow": "ABOUT",
+      "title": "Clear data without spreadsheet chaos",
+      "subtitle": "I help retail and e-commerce teams organize scattered files, build clear dashboards, and automate recurring reports around the tools they already use.",
       "fileLabel": "MOHAMED QORA.pdf",
-      "meta": "Data Analyst & Analytics Engineer • Giza, Egypt (Open to Remote)",
+      "meta": "DATA ANALYST",
       "previewButtonLabel": "Preview Resume",
-      "url": "https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing",
-      "summary": "Detail-oriented Data Analyst with an Accounting & Business background who transforms raw, messy datasets into clear, actionable recommendations. Experienced in SQL (PostgreSQL), Microsoft Excel, and Power BI, backed by marketing and product analytics projects and Trust & Safety experience at Concentrix.",
-      "experience": [
-        "Concentrix (Egypt) — Content Moderator, Trust & Safety (Mar 2026 – Present): Audit 1,400+ Booking.com listings daily; promoted within 9 months.",
-        "Concentrix (Egypt) — Customer Service Advisor (Jun 2025 – Mar 2026): >95% CSAT across 700+ monthly inquiries."
-      ],
-      "highlights": [
-        "NovaCart: Marketing Analytics — 220,000+ e-commerce records, 1,195 campaigns; 323 low-budget campaigns at 3.26x ROAS.",
-        "TaskFlow: Product Analytics — 43,000+ events across 4,980 users; 49.4% onboarding drop-off identified."
-      ]
+      "url": "https://drive.google.com/file/d/1YinLqBLD49kSV9chcY6FfpmM7pisrt2C/view?usp=sharing"
     },
     "contact": {
       "headline": "Let’s build data systems your team can trust.",
       "description": "Open to remote full-time roles in Data Analytics / Analytics Engineering and targeted B2B automation contracts.",
       "links": [
-        { "label": "LinkedIn", "href": "https://www.linkedin.com/in/mohamed-qora/", "variant": "primary" },
-        { "label": "Email Me", "href": "https://mail.google.com/mail/?view=cm&fs=1&to=mohamedanwarqora@gmail.com", "variant": "secondary" },
+        { "label": "Email Me", "href": "mailto:mohamedanwarqora@gmail.com", "variant": "primary" },
+        { "label": "LinkedIn", "href": "https://www.linkedin.com/in/mohamed-qora/", "variant": "secondary" },
         { "label": "WhatsApp", "href": "https://wa.me/201094286100", "variant": "secondary" },
         { "label": "GitHub", "href": "https://github.com/MohamedQora?tab=repositories", "variant": "secondary" }
       ]
@@ -1156,18 +1563,20 @@
   </script>
 
   <script>
-    // Mobile navigation toggle
     const mobileToggle = document.getElementById("mobileToggle");
     const navLinks = document.getElementById("navLinks");
-
     const themeToggle = document.getElementById("themeToggle");
+
+    // Theme toggle
     const savedTheme = localStorage.getItem("portfolio-theme");
-    if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
     function updateThemeControl() {
       const isDark = document.documentElement.dataset.theme === "dark";
-      themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
       themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
       themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.title = isDark ? "Light mode" : "Dark mode";
     }
     updateThemeControl();
     themeToggle.addEventListener("click", () => {
@@ -1177,11 +1586,11 @@
       updateThemeControl();
     });
 
+    // Mobile menu
     mobileToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       mobileToggle.setAttribute("aria-expanded", String(isOpen));
     });
-
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
@@ -1190,6 +1599,45 @@
     });
 
     let portfolioData = null;
+    const GITHUB_URL = "https://github.com/MohamedQora?tab=repositories";
+
+    const SERVICE_META = [
+      {
+        stack: "SQL · Excel · Python",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`
+      },
+      {
+        stack: "Power BI · DAX",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="17" x2="8" y2="11"/><line x1="12" y1="17" x2="12" y2="7"/><line x1="16" y1="17" x2="16" y2="13"/></svg>`
+      },
+      {
+        stack: "n8n · Automation",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 6h7"/><path d="M6 8.5v5a4.5 4.5 0 0 0 4.5 4.5h5"/></svg>`
+      }
+    ];
+
+    const TOOL_NAMES = new Set(["sql", "postgresql", "power bi", "dax", "excel", "python", "n8n", "tableau", "dbt", "git"]);
+    const TOOL_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>`;
+
+    function getToolIcon(name) {
+      const key = String(name).toLowerCase();
+      if (key.includes("sql") || key.includes("postgres")) {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>`;
+      }
+      if (key.includes("power bi") || key.includes("dax")) {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="10"/></svg>`;
+      }
+      if (key.includes("excel")) {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`;
+      }
+      if (key.includes("python")) {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
+      }
+      if (key.includes("n8n")) {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11l7-4M8.5 13l7 4"/></svg>`;
+      }
+      return TOOL_ICON_SVG;
+    }
 
     function normalizeImagePath(path) {
       if (!path) return "";
@@ -1209,29 +1657,29 @@
       return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    function renderPortfolio(data, fetchFailed = false) {
+    function renderPortfolio(data) {
       portfolioData = data;
 
       if (data.site) {
         if (data.site.title) document.title = data.site.title;
-        if (data.site.brand) document.getElementById("brandName").textContent = data.site.brand;
+        if (data.site.brand) document.getElementById("brandText").textContent = data.site.brand;
         if (data.site.copyright) document.getElementById("footerCopyright").textContent = data.site.copyright;
         if (data.site.builtBy) document.getElementById("footerBuiltBy").textContent = data.site.builtBy;
       }
 
       if (data.hero) {
         const heroTitle = document.getElementById("heroTitle");
+        const suffix = data.hero.headlineSuffix ? ` ${escapeHtml(data.hero.headlineSuffix)}` : "";
         heroTitle.innerHTML =
           `${escapeHtml(data.hero.headlinePrefix || "")} ` +
-          `<span class="highlight">${escapeHtml(data.hero.headlineHighlight || "")}</span> ` +
-          `${escapeHtml(data.hero.headlineSuffix || "")}`;
+          `<span class="highlight">${escapeHtml(data.hero.headlineHighlight || "")}</span>${suffix}`;
 
         document.getElementById("heroSubtitle").textContent = data.hero.subtitle || "";
         document.getElementById("heroInitials").textContent = data.hero.initials || "MQ";
         document.getElementById("heroFallbackName").textContent = (data.site && data.site.brand) || "Mohamed Qora";
 
         const primaryCta = document.getElementById("heroPrimaryCta");
-        primaryCta.textContent = data.hero.primaryCtaLabel || "Explore Projects";
+        document.getElementById("heroPrimaryCtaText").textContent = data.hero.primaryCtaLabel || "View Projects";
         primaryCta.href = data.hero.primaryCtaHref || "#projects";
 
         const heroPreviewResume = document.getElementById("heroPreviewResume");
@@ -1243,61 +1691,54 @@
 
         const profileImg = document.getElementById("heroProfileImg");
         profileImg.style.display = "block";
-        profileImg.alt = data.hero.profileAlt || "Profile Portrait";
+        profileImg.alt = data.hero.profileAlt || "Mohamed Qora Portrait";
         profileImg.src = normalizeImagePath(data.hero.profileImage);
       }
 
       if (data.services) {
-        document.getElementById("servicesTitle").textContent = data.services.title || "";
+        document.getElementById("servicesEyebrow").textContent = data.services.eyebrow || "SERVICES";
+        document.getElementById("servicesTitle").textContent = data.services.title || "How I help e-commerce teams";
         document.getElementById("servicesSubtitle").textContent = data.services.subtitle || "";
 
         const servicesGrid = document.getElementById("servicesGrid");
-        servicesGrid.innerHTML = (data.services.items || []).map((item) => `
-          <div class="cap-card">
-            <span class="cap-num">${escapeHtml(item.number || "")}</span>
-            <h3 class="cap-title">${escapeHtml(item.title || "")}</h3>
-            <div class="pas-block">
-              <p class="pas-item">${escapeHtml(item.problem || "")}</p>
-              <p class="pas-item">${escapeHtml(item.agitation || "")}</p>
-              <p class="pas-item">${escapeHtml(item.solution || "")}</p>
-            </div>
-          </div>
-        `).join("");
+        servicesGrid.innerHTML = (data.services.items || []).map((item, idx) => {
+          const meta = SERVICE_META[idx % SERVICE_META.length];
+          const copyText = item.solution || item.problem || "";
+          return `
+            <article class="cap-card">
+              <div class="cap-top">
+                <div class="cap-icon" aria-hidden="true">${meta.icon}</div>
+                <span class="cap-num">${escapeHtml(item.number || `0${idx + 1}`)}</span>
+              </div>
+              <h3 class="cap-title">${escapeHtml(item.title || "")}</h3>
+              <p class="cap-copy">${escapeHtml(copyText)}</p>
+              <div class="cap-stack">${escapeHtml(item.stack || meta.stack)}</div>
+            </article>
+          `;
+        }).join("");
       }
 
       if (data.projectsSection) {
-        document.getElementById("projectsTitle").textContent = data.projectsSection.title || "";
+        document.getElementById("projectsEyebrow").textContent = data.projectsSection.eyebrow || "FEATURED PROJECTS";
+        document.getElementById("projectsTitle").textContent = data.projectsSection.title || "Proof of work";
         document.getElementById("projectsSubtitle").textContent = data.projectsSection.subtitle || "";
       }
 
       const projects = Array.isArray(data.projects) ? data.projects : [];
       const projectsGrid = document.getElementById("projectsGrid");
-      const ctaLabel = (data.projectsSection && data.projectsSection.ctaLabel) || "Show Project";
+      const ctaLabel = (data.projectsSection && data.projectsSection.ctaLabel) || "View Case Study";
+      projectsGrid.classList.toggle("cases-grid--three", projects.length >= 3);
 
-      if (!projects.length) {
-        projectsGrid.innerHTML = `<p class="mono" style="opacity:0.8;">No projects found in content.json${fetchFailed ? " (fallback active)" : ""}.</p>`;
-      } else {
-        projectsGrid.innerHTML = projects.map((project, idx) => {
-          const imgSrc = normalizeImagePath(project.cardImage);
-          const tagsHtml = (project.tags || []).map((tag) => `<span class="case-tag">${escapeHtml(tag)}</span>`).join("");
-          const galleryImages = Array.isArray(project.gallery)
-            ? project.gallery.filter((image) => typeof image === "string" && image.trim())
-            : [];
-          const galleryHtml = galleryImages.length
-            ? `<div class="project-gallery">${galleryImages.map((image, imageIndex) => `
-                <img
-                  src="${escapeAttr(normalizeImagePath(image.trim()))}"
-                  alt="${escapeAttr(`${project.title || "Project"} gallery image ${imageIndex + 1}`)}"
-                  onerror="this.style.display='none'"
-                />
-              `).join("")}</div>`
-            : "";
-          return `
-            <article class="case-card">
+      projectsGrid.innerHTML = projects.map((project, idx) => {
+        const imgSrc = normalizeImagePath(project.cardImage);
+        const tagsHtml = (project.tags || []).map((tag) => `<span class="case-tag">${escapeHtml(tag)}</span>`).join("");
+        const ghUrl = project.githubUrl || GITHUB_URL;
+        return `
+          <article class="case-card">
+            <div class="case-media-wrap">
               <div class="case-media">
                 <div class="case-media-placeholder">
-                  <div class="mono">${escapeHtml(imgSrc.split("/").pop() || "snapshot.jpg")}</div>
-                  <span>Project snapshot</span>
+                  <span class="mono">${escapeHtml(imgSrc.split("/").pop() || "dashboard.png")}</span>
                 </div>
                 <img
                   src="${escapeAttr(imgSrc)}"
@@ -1305,52 +1746,72 @@
                   onerror="this.style.display='none'"
                 />
               </div>
-              <div class="case-body">
-                <h3 class="case-title">${escapeHtml(project.title || "")}</h3>
-                <p class="case-summary">
-                  <strong>Problem:</strong> ${escapeHtml(project.summaryProblem || "")}<br />
-                  <strong>Solution:</strong> ${escapeHtml(project.summarySolution || "")}
-                </p>
-                ${galleryHtml}
-                <div class="impact-box">
-                  <div class="impact-label">${escapeHtml(project.impactLabel || "Impact KPI")}</div>
-                  <div class="impact-value">${escapeHtml(project.impactValue || "")}</div>
-                </div>
-                <div class="case-tags">${tagsHtml}</div>
-                <button type="button" class="btn btn-alert case-link" data-project-index="${idx}">${escapeHtml(ctaLabel)} &rarr;</button>
+            </div>
+            <div class="case-body">
+              <h3 class="case-title">${escapeHtml(project.title || "")}</h3>
+              <div class="case-summary">
+                <p><strong>Problem:</strong> ${escapeHtml(project.summaryProblem || "")}</p>
+                <p><strong>Solution:</strong> ${escapeHtml(project.summarySolution || "")}</p>
               </div>
-            </article>
-          `;
-        }).join("");
+              <div class="impact-box">
+                <span class="impact-value">${escapeHtml(project.impactValue || "")}</span>
+                <span class="impact-label">${escapeHtml(project.impactLabel || "Impact")}</span>
+              </div>
+              <div class="case-tags">${tagsHtml}</div>
+              <div class="case-actions">
+                <button type="button" class="btn btn-primary case-link-btn" data-project-index="${idx}">
+                  ${escapeHtml(ctaLabel)} <span aria-hidden="true">&rarr;</span>
+                </button>
+                <a href="${escapeAttr(ghUrl)}" target="_blank" rel="noopener noreferrer" class="case-gh-link">
+                  GitHub <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
 
-        projectsGrid.querySelectorAll("[data-project-index]").forEach((btn) => {
-          btn.addEventListener("click", () => openProjectModal(Number(btn.dataset.projectIndex)));
+      projectsGrid.querySelectorAll("[data-project-index]").forEach((btn) => {
+        btn.addEventListener("click", () => openProjectModal(Number(btn.dataset.projectIndex)));
+      });
+
+      if (data.skills && Array.isArray(data.skills.items)) {
+        const tools = [];
+        const capabilities = [];
+        data.skills.items.forEach((skill) => {
+          const name = typeof skill === "string" ? skill : (skill.name || "");
+          if (!name) return;
+          if (TOOL_NAMES.has(name.trim().toLowerCase())) {
+            tools.push(name);
+          } else {
+            capabilities.push(name);
+          }
         });
-      }
-
-      if (data.skills) {
-        document.getElementById("skillsLabel").textContent = data.skills.label || "Skills & Stack";
-        const badges = document.getElementById("skillsBadges");
-        badges.innerHTML = (data.skills.items || []).map((skill) => {
-          const name = typeof skill === "string" ? skill : skill.name;
-          return `<span class="tech-badge">${escapeHtml(name || "")}</span>`;
-        }).join("");
+        document.getElementById("toolsBadges").innerHTML = tools
+          .map((name) => `<span class="tech-badge">${getToolIcon(name)}<span>${escapeHtml(name)}</span></span>`)
+          .join("");
+        document.getElementById("capabilitiesBadges").innerHTML = capabilities
+          .map((name) => `<span class="tech-badge"><span>${escapeHtml(name)}</span></span>`)
+          .join("");
       }
 
       if (data.resume) {
-        document.getElementById("resumeTitle").textContent = data.resume.title || "Resume";
+        document.getElementById("resumeEyebrow").textContent = data.resume.eyebrow || "ABOUT";
+        document.getElementById("resumeTitle").textContent = data.resume.title || "Clear data without spreadsheet chaos";
         document.getElementById("resumeSubtitle").textContent = data.resume.subtitle || "";
         document.getElementById("resumeFileLabel").textContent = data.resume.fileLabel || "MOHAMED QORA.pdf";
-        document.getElementById("resumeMeta").textContent = data.resume.meta || "";
+        document.getElementById("resumeMeta").textContent = data.resume.meta || "DATA ANALYST";
 
         const previewLabel = data.resume.previewButtonLabel || "Preview Resume";
         const resumeUrl = data.resume.url || "#";
         const previewLink = document.getElementById("resumePreviewLink");
         const heroPreviewLink = document.getElementById("heroPreviewResume");
+        const openIcon = document.getElementById("resumeOpenIcon");
         const modalLink = document.getElementById("resumeModalLink");
         previewLink.textContent = previewLabel;
         previewLink.href = resumeUrl;
         heroPreviewLink.href = resumeUrl;
+        openIcon.href = resumeUrl;
         modalLink.href = resumeUrl;
 
         document.getElementById("resumeModalSummary").textContent = data.resume.summary || "";
@@ -1365,8 +1826,10 @@
         document.getElementById("contactDescription").textContent = data.contact.description || "";
         const contactLinks = document.getElementById("contactLinks");
         contactLinks.innerHTML = (data.contact.links || []).map((link) => {
-          const cls = link.variant === "secondary" ? "btn btn-secondary" : "btn btn-primary";
-          return `<a href="${escapeAttr(link.href || "#")}" target="_blank" rel="noopener noreferrer" class="${cls}">${escapeHtml(link.label || "")}</a>`;
+          const isMailto = /^mailto:/i.test(link.href || "");
+          const attrs = isMailto ? "" : ` target="_blank" rel="noopener noreferrer"`;
+          const cls = link.variant === "primary" ? "btn btn-teal" : "btn btn-secondary";
+          return `<a href="${escapeAttr(link.href || "#")}"${attrs} class="${cls}">${escapeHtml(link.label || "")}</a>`;
         }).join("");
       }
     }
@@ -1446,7 +1909,6 @@
       if (e.target === projectModal) projectModal.classList.remove("open");
     });
 
-    // Read-only Resume Preview Modal close controls
     const resumeModal = document.getElementById("resumeModal");
     document.getElementById("closeResumeModal").addEventListener("click", () => resumeModal.classList.remove("open"));
     resumeModal.addEventListener("click", (e) => {
@@ -1464,17 +1926,16 @@
       }
     });
 
-    // Fetch content.json with inline fallback
     fetch("./content.json", { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
-      .then((data) => renderPortfolio(data, false))
+      .then((data) => renderPortfolio(data))
       .catch((err) => {
         console.warn("Using fallback content because content.json failed to load:", err);
         const fallback = JSON.parse(document.getElementById("fallback-content").textContent);
-        renderPortfolio(fallback, true);
+        renderPortfolio(fallback);
       });
   </script>
 </body>
